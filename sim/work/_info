@@ -1,0 +1,181 @@
+m255
+K4
+z2
+!s11e MIXED_VERSIONS
+13
+!s112 1.1
+!i10d 8192
+!i10e 25
+!i10f 100
+cModel Technology
+d/home/sebastian
+Ecounter_uart_top
+Z0 w1790397553
+Z1 DPx4 ieee 11 numeric_std 0 22 aU^R8eGcicLcUFIaBQSL>3
+Z2 DPx3 std 6 textio 0 22 zE1`LPoLg^DX3Oz^4Fj1K3
+Z3 DPx4 ieee 14 std_logic_1164 0 22 cVAk:aDinOX8^VGI1ekP<3
+!i122 24
+Z4 d/home/sebastian/Documentos/especializacion embebidos/CLP/trabajo_final/sim
+Z5 8/home/sebastian/Documentos/especializacion embebidos/CLP/trabajo_final/src/counter_uart_top.vhd
+Z6 F/home/sebastian/Documentos/especializacion embebidos/CLP/trabajo_final/src/counter_uart_top.vhd
+l0
+L5 1
+VGSPTCEd2]JzoI^`iC5lCz3
+!s100 nk7Udh^9fQ[5aQjXko<d21
+Z7 OV;C;2020.1;71
+32
+Z8 !s110 1790400043
+!i10b 1
+Z9 !s108 1790400043.000000
+Z10 !s90 -reportprogress|300|-work|work|-2002|-explicit|-stats=none|/home/sebastian/Documentos/especializacion embebidos/CLP/trabajo_final/src/counter_uart_top.vhd|
+Z11 !s107 /home/sebastian/Documentos/especializacion embebidos/CLP/trabajo_final/src/counter_uart_top.vhd|
+!i113 1
+Z12 o-work work -2002 -explicit
+Z13 tExplicit 1 CvgOpt 0
+Artl
+Z14 DEx4 work 7 uart_tx 0 22 ILPBJlO0``X8ES1N5nHOC2
+Z15 DEx4 work 7 uart_rx 0 22 `i:M<`_`GFE1E5gTn5A@60
+R1
+R2
+R3
+Z16 DEx4 work 16 counter_uart_top 0 22 GSPTCEd2]JzoI^`iC5lCz3
+!i122 24
+l30
+L20 68
+VeI^52:VnP`^ON:kCbJim[1
+!s100 zfFAD_QOD>4dkYAGgOE4j1
+R7
+32
+R8
+!i10b 1
+R9
+R10
+R11
+!i113 1
+R12
+R13
+Etb_counter_uart_top
+Z17 w1790400029
+R2
+R3
+!i122 25
+R4
+Z18 8/home/sebastian/Documentos/especializacion embebidos/CLP/trabajo_final/src/tb_counter_uart_top.vhd
+Z19 F/home/sebastian/Documentos/especializacion embebidos/CLP/trabajo_final/src/tb_counter_uart_top.vhd
+l0
+L10 1
+V]l;SM72bdgAW`DmzUolzC1
+!s100 `Ikke3VT78G23IH50D8z;2
+R7
+32
+R8
+!i10b 1
+R9
+Z20 !s90 -reportprogress|300|-work|work|-2002|-explicit|-stats=none|/home/sebastian/Documentos/especializacion embebidos/CLP/trabajo_final/src/tb_counter_uart_top.vhd|
+Z21 !s107 /home/sebastian/Documentos/especializacion embebidos/CLP/trabajo_final/src/tb_counter_uart_top.vhd|
+!i113 1
+R12
+R13
+Asim
+R1
+R16
+R2
+R3
+DEx4 work 19 tb_counter_uart_top 0 22 ]l;SM72bdgAW`DmzUolzC1
+!i122 25
+l24
+L13 97
+V]iz?2TGnQ5UFOJQojbM:30
+!s100 4D2f<GA?ZZH:6fd_5BZBj2
+R7
+32
+R8
+!i10b 1
+R9
+R20
+R21
+!i113 1
+R12
+R13
+Euart_rx
+Z22 w1789592263
+R2
+R3
+!i122 26
+R4
+Z23 8/home/sebastian/Documentos/especializacion embebidos/CLP/trabajo_final/src/uart_rx.vhd
+Z24 F/home/sebastian/Documentos/especializacion embebidos/CLP/trabajo_final/src/uart_rx.vhd
+l0
+L4 1
+V`i:M<`_`GFE1E5gTn5A@60
+!s100 @7bJUo0o>zJ_TOB;R4N5n2
+R7
+32
+R8
+!i10b 1
+R9
+Z25 !s90 -reportprogress|300|-work|work|-2002|-explicit|-stats=none|/home/sebastian/Documentos/especializacion embebidos/CLP/trabajo_final/src/uart_rx.vhd|
+Z26 !s107 /home/sebastian/Documentos/especializacion embebidos/CLP/trabajo_final/src/uart_rx.vhd|
+!i113 1
+R12
+R13
+Artl
+R2
+R3
+R15
+!i122 26
+l29
+L18 81
+VkaHIdlQPcSm4zc7zUj9oN3
+!s100 E4H[5[nWZS>L9XzWonPUV3
+R7
+32
+R8
+!i10b 1
+R9
+R25
+R26
+!i113 1
+R12
+R13
+Euart_tx
+R22
+R2
+R3
+!i122 27
+R4
+Z27 8/home/sebastian/Documentos/especializacion embebidos/CLP/trabajo_final/src/uart_tx.vhd
+Z28 F/home/sebastian/Documentos/especializacion embebidos/CLP/trabajo_final/src/uart_tx.vhd
+l0
+L4 1
+VILPBJlO0``X8ES1N5nHOC2
+!s100 >fU60^8NRb1d<WeK<ioza1
+R7
+32
+R8
+!i10b 1
+R9
+Z29 !s90 -reportprogress|300|-work|work|-2002|-explicit|-stats=none|/home/sebastian/Documentos/especializacion embebidos/CLP/trabajo_final/src/uart_tx.vhd|
+Z30 !s107 /home/sebastian/Documentos/especializacion embebidos/CLP/trabajo_final/src/uart_tx.vhd|
+!i113 1
+R12
+R13
+Artl
+R2
+R3
+R14
+!i122 27
+l26
+Z31 L19 62
+Z32 VA@ff^CdDH5aeCb^^?E?Od0
+Z33 !s100 6?1Ma3diLF?[44dAzVXKc3
+R7
+32
+R8
+!i10b 1
+R9
+R29
+R30
+!i113 1
+R12
+R13
