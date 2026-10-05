@@ -13,11 +13,22 @@ entity counter_uart_top is
     rst : in  std_logic;
     rx  : in  std_logic;
     tx  : out std_logic;
-    led : out std_logic_vector(3 downto 0)
+    led : out std_logic_vector(3 downto 0);
+    
+    --desde el vio
+    
+    vio_run        : in  std_logic := '0';
+    vio_ascending  : in  std_logic := '1';
+    out_rx_data    : out std_logic_vector(7 downto 0);
+    out_rx_valid   : out std_logic;
+    out_tx_busy    : out std_logic;
+    out_count      : out std_logic_vector(7 downto 0);
+    out_count_ticks: out std_logic_vector(31 downto 0)
+    
   );
 end entity;
 
-architecture rtl of counter_uart_top is
+architecture counter_uart_top_arq of counter_uart_top is
   constant COUNT_PERIOD_TICKS : positive := CLK_FREQ_HZ / COUNT_HZ;
   signal rx_data       : std_logic_vector(7 downto 0);
   signal rx_valid      : std_logic;
@@ -46,7 +57,7 @@ begin
         count       <= (others => '0');
         count_ticks <= 0;
       else
-        -- Comandos ASCII: U, D, S, P y R. Se hace eco de cada comando válido.
+        -- Comandos ASCII: U, D, S, P y R. Se hace eco de cada comando v??lido.
         if rx_valid = '1' then
           case rx_data is
             when x"55" => ascending <= '1'; -- U
@@ -68,13 +79,13 @@ begin
           count_ticks <= 0;
         elsif count_ticks = COUNT_PERIOD_TICKS - 1 then
           count_ticks <= 0;
-          if run = '1' then
-            if ascending = '1' then
-              count <= count + 1;
-            else
-              count <= count - 1;
-            end if;
-          end if;
+			  if (run = '1' or vio_run = '1') then
+				if (ascending = '1' and vio_ascending = '1') then
+				  count <= count + 1;
+				else
+				  count <= count - 1;
+				end if;
+			  end if;
         else
           count_ticks <= count_ticks + 1;
         end if;
@@ -82,6 +93,12 @@ begin
     end if;
   end process;
 
-  -- La Arty Z7-10 dispone de cuatro LED monocromáticos; se muestra el nibble bajo.
+  -- La Arty Z7-10 dispone de cuatro LED monocrom??ticos; se muestra el nibble bajo.
+    out_rx_data     <= rx_data;
+    out_rx_valid    <= rx_valid;
+    out_tx_busy     <= tx_busy;
+    out_count       <= std_logic_vector(count);
+    out_count_ticks <= std_logic_vector(to_unsigned(count_ticks, 32));
   led <= std_logic_vector(count(3 downto 0));
+  
 end architecture;

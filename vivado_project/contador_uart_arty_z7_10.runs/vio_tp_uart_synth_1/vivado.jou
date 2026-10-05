@@ -1,0 +1,12 @@
+#-----------------------------------------------------------
+# Vivado v2018.3 (64-bit)
+# SW Build 2405991 on Thu Dec  6 23:36:41 MST 2018
+# IP Build 2404404 on Fri Dec  7 01:43:56 MST 2018
+# Start of session at: Fri Oct  2 23:08:00 2026
+# Process ID: 43687
+# Current directory: /home/lilo/Documents/UBA/Materias/B4/CLP/CLP/vivado_project/contador_uart_arty_z7_10.runs/vio_tp_uart_synth_1
+# Command line: vivado -log vio_tp_uart.vds -product Vivado -mode batch -messageDb vivado.pb -notrace -source vio_tp_uart.tcl
+# Log file: /home/lilo/Documents/UBA/Materias/B4/CLP/CLP/vivado_project/contador_uart_arty_z7_10.runs/vio_tp_uart_synth_1/vio_tp_uart.vds
+# Journal file: /home/lilo/Documents/UBA/Materias/B4/CLP/CLP/vivado_project/contador_uart_arty_z7_10.runs/vio_tp_uart_synth_1/vivado.jou
+#-----------------------------------------------------------
+source vio_tp_uart.tcl -notrace

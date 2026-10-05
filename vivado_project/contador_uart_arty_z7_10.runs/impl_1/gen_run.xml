@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GenRun Id="impl_1" LaunchPart="xc7z010clg400-1" LaunchTime="1791000133">
+  <File Type="PA-TCL" Name="counter_uart_top_VIO.tcl"/>
+  <File Type="ROUTE-BUS-SKEW-PB" Name="counter_uart_top_VIO_bus_skew_routed.pb"/>
+  <File Type="REPORTS-TCL" Name="counter_uart_top_VIO_reports.tcl"/>
+  <File Type="ROUTE-BUS-SKEW-RPX" Name="counter_uart_top_VIO_bus_skew_routed.rpx"/>
+  <File Type="OPT-DCP" Name="counter_uart_top_VIO_opt.dcp"/>
+  <File Type="OPT-DRC" Name="counter_uart_top_VIO_drc_opted.rpt"/>
+  <File Type="OPT-HWDEF" Name="counter_uart_top_VIO.hwdef"/>
+  <File Type="PWROPT-DCP" Name="counter_uart_top_VIO_pwropt.dcp"/>
+  <File Type="PLACE-DCP" Name="counter_uart_top_VIO_placed.dcp"/>
+  <File Type="PLACE-IO" Name="counter_uart_top_VIO_io_placed.rpt"/>
+  <File Type="PLACE-UTIL" Name="counter_uart_top_VIO_utilization_placed.rpt"/>
+  <File Type="PLACE-UTIL-PB" Name="counter_uart_top_VIO_utilization_placed.pb"/>
+  <File Type="PLACE-CTRL" Name="counter_uart_top_VIO_control_sets_placed.rpt"/>
+  <File Type="PLACE-PRE-SIMILARITY" Name="counter_uart_top_VIO_incremental_reuse_pre_placed.rpt"/>
+  <File Type="POSTPLACE-PWROPT-DCP" Name="counter_uart_top_VIO_postplace_pwropt.dcp"/>
+  <File Type="PHYSOPT-DCP" Name="counter_uart_top_VIO_physopt.dcp"/>
+  <File Type="ROUTE-ERROR-DCP" Name="counter_uart_top_VIO_routed_error.dcp"/>
+  <File Type="ROUTE-DCP" Name="counter_uart_top_VIO_routed.dcp"/>
+  <File Type="ROUTE-BLACKBOX-DCP" Name="counter_uart_top_VIO_routed_bb.dcp"/>
+  <File Type="ROUTE-DRC" Name="counter_uart_top_VIO_drc_routed.rpt"/>
+  <File Type="ROUTE-DRC-PB" Name="counter_uart_top_VIO_drc_routed.pb"/>
+  <File Type="BG-BIT" Name="counter_uart_top_VIO.bit"/>
+  <File Type="ROUTE-STATUS-PB" Name="counter_uart_top_VIO_route_status.pb"/>
+  <File Type="ROUTE-METHODOLOGY-DRC" Name="counter_uart_top_VIO_methodology_drc_routed.rpt"/>
+  <File Type="BG-BIN" Name="counter_uart_top_VIO.bin"/>
+  <File Type="ROUTE-TIMINGSUMMARY" Name="counter_uart_top_VIO_timing_summary_routed.rpt"/>
+  <File Type="BITSTR-MSK" Name="counter_uart_top_VIO.msk"/>
+  <File Type="ROUTE-TIMING-PB" Name="counter_uart_top_VIO_timing_summary_routed.pb"/>
+  <File Type="BITSTR-RBT" Name="counter_uart_top_VIO.rbt"/>
+  <File Type="ROUTE-TIMING-RPX" Name="counter_uart_top_VIO_timing_summary_routed.rpx"/>
+  <File Type="BITSTR-NKY" Name="counter_uart_top_VIO.nky"/>
+  <File Type="BITSTR-BMM" Name="counter_uart_top_VIO_bd.bmm"/>
+  <File Type="ROUTE-CLK" Name="counter_uart_top_VIO_clock_utilization_routed.rpt"/>
+  <File Type="BG-DRC" Name="counter_uart_top_VIO.drc"/>
+  <File Type="ROUTE-METHODOLOGY-DRC-RPX" Name="counter_uart_top_VIO_methodology_drc_routed.rpx"/>
+  <File Type="BITSTR-MMI" Name="counter_uart_top_VIO.mmi"/>
+  <File Type="ROUTE-BUS-SKEW" Name="counter_uart_top_VIO_bus_skew_routed.rpt"/>
+  <File Type="WBT-USG" Name="usage_statistics_webtalk.html"/>
+  <File Type="BG-BGN" Name="counter_uart_top_VIO.bgn"/>
+  <File Type="BITSTR-SYSDEF" Name="counter_uart_top_VIO.sysdef"/>
+  <File Type="BITSTR-LTX" Name="counter_uart_top_VIO.ltx"/>
+  <File Type="RDI-RDI" Name="counter_uart_top_VIO.vdi"/>
+  <File Type="POSTROUTE-PHYSOPT-BLACKBOX-DCP" Name="counter_uart_top_VIO_postroute_physopt_bb.dcp"/>
+  <File Type="POSTROUTE-PHYSOPT-DCP" Name="counter_uart_top_VIO_postroute_physopt.dcp"/>
+  <File Type="ROUTE-STATUS" Name="counter_uart_top_VIO_route_status.rpt"/>
+  <File Type="ROUTE-PWR-RPX" Name="counter_uart_top_VIO_power_routed.rpx"/>
+  <File Type="ROUTE-PWR-SUM" Name="counter_uart_top_VIO_power_summary_routed.pb"/>
+  <File Type="ROUTE-PWR" Name="counter_uart_top_VIO_power_routed.rpt"/>
+  <File Type="ROUTE-METHODOLOGY-DRC-PB" Name="counter_uart_top_VIO_methodology_drc_routed.pb"/>
+  <File Type="ROUTE-DRC-RPX" Name="counter_uart_top_VIO_drc_routed.rpx"/>
+  <FileSet Name="sources" Type="DesignSrcs" RelSrcDir="$PSRCDIR/sources_1">
+    <Filter Type="Srcs"/>
+    <File Path="$PPRDIR/../src/uart_rx.vhd">
+      <FileInfo>
+        <Attr Name="UsedIn" Val="synthesis"/>
+        <Attr Name="UsedIn" Val="simulation"/>
+      </FileInfo>
+    </File>
+    <File Path="$PPRDIR/../src/uart_tx.vhd">
+      <FileInfo>
+        <Attr Name="UsedIn" Val="synthesis"/>
+        <Attr Name="UsedIn" Val="simulation"/>
+      </FileInfo>
+    </File>
+    <File Path="$PPRDIR/../src/counter_uart_top.vhd">
+      <FileInfo>
+        <Attr Name="UsedIn" Val="synthesis"/>
+        <Attr Name="UsedIn" Val="simulation"/>
+      </FileInfo>
+    </File>
+    <File Path="$PPRDIR/../src/counter_uart_top_VIO.vhd">
+      <FileInfo>
+        <Attr Name="UsedIn" Val="synthesis"/>
+        <Attr Name="UsedIn" Val="simulation"/>
+      </FileInfo>
+    </File>
+    <Config>
+      <Option Name="DesignMode" Val="RTL"/>
+      <Option Name="TopModule" Val="counter_uart_top_VIO"/>
+    </Config>
+  </FileSet>
+  <FileSet Name="constrs_in" Type="Constrs" RelSrcDir="$PSRCDIR/constrs_1">
+    <Filter Type="Constrs"/>
+    <File Path="$PPRDIR/../constraints/arty_z7_10.xdc">
+      <FileInfo>
+        <Attr Name="UsedIn" Val="synthesis"/>
+        <Attr Name="UsedIn" Val="implementation"/>
+      </FileInfo>
+    </File>
+    <Config>
+      <Option Name="ConstrsType" Val="XDC"/>
+    </Config>
+  </FileSet>
+  <FileSet Name="utils" Type="Utils" RelSrcDir="$PSRCDIR/utils_1">
+    <Filter Type="Utils"/>
+    <Config>
+      <Option Name="TopAutoSet" Val="TRUE"/>
+    </Config>
+  </FileSet>
+  <Strategy Version="1" Minor="2">
+    <StratHandle Name="Vivado Implementation Defaults" Flow="Vivado Implementation 2018"/>
+    <Step Id="init_design"/>
+    <Step Id="opt_design"/>
+    <Step Id="power_opt_design"/>
+    <Step Id="place_design"/>
+    <Step Id="post_place_power_opt_design"/>
+    <Step Id="phys_opt_design"/>
+    <Step Id="route_design"/>
+    <Step Id="post_route_phys_opt_design"/>
+    <Step Id="write_bitstream"/>
+  </Strategy>
+  <BlockFileSet Type="BlockSrcs" Name="vio_tp_uart"/>
+</GenRun>

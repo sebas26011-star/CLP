@@ -31,7 +31,7 @@ begin
     port map (
       clk => clk_tb,
       rst => rst_tb,
-      rx  => rx_tb,l coman
+      rx  => rx_tb,
       tx  => tx_tb,
       led => led_tb
     );

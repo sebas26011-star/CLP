@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GenRun Id="vio_tp_uart_synth_1" LaunchPart="xc7z010clg400-1" LaunchTime="1790993279">
+  <File Type="RDS-UTIL-PB" Name="vio_tp_uart_utilization_synth.pb"/>
+  <File Type="RDS-UTIL" Name="vio_tp_uart_utilization_synth.rpt"/>
+  <File Type="RDS-RDS" Name="vio_tp_uart.vds"/>
+  <File Type="RDS-DCP" Name="vio_tp_uart.dcp"/>
+  <File Type="PA-TCL" Name="vio_tp_uart.tcl"/>
+  <File Type="REPORTS-TCL" Name="vio_tp_uart_reports.tcl"/>
+  <FileSet Name="sources" Type="BlockSrcs" RelSrcDir="$PSRCDIR/vio_tp_uart">
+    <File Path="$PSRCDIR/sources_1/ip/vio_tp_uart/vio_tp_uart.xci">
+      <FileInfo>
+        <Attr Name="UsedIn" Val="synthesis"/>
+        <Attr Name="UsedIn" Val="implementation"/>
+        <Attr Name="UsedIn" Val="simulation"/>
+      </FileInfo>
+    </File>
+    <Config>
+      <Option Name="TopModule" Val="vio_tp_uart"/>
+      <Option Name="UseBlackboxStub" Val="1"/>
+    </Config>
+  </FileSet>
+  <FileSet Name="constrs_in" Type="BlockSrcs" RelSrcDir="$PSRCDIR/vio_tp_uart">
+    <File Path="$PSRCDIR/sources_1/ip/vio_tp_uart/vio_tp_uart.xci">
+      <FileInfo>
+        <Attr Name="UsedIn" Val="synthesis"/>
+        <Attr Name="UsedIn" Val="implementation"/>
+        <Attr Name="UsedIn" Val="simulation"/>
+      </FileInfo>
+    </File>
+    <Config>
+      <Option Name="TopModule" Val="vio_tp_uart"/>
+      <Option Name="UseBlackboxStub" Val="1"/>
+    </Config>
+  </FileSet>
+  <FileSet Name="utils" Type="Utils" RelSrcDir="$PSRCDIR/utils_1">
+    <Filter Type="Utils"/>
+    <Config>
+      <Option Name="TopAutoSet" Val="TRUE"/>
+    </Config>
+  </FileSet>
+  <Strategy Version="1" Minor="2">
+    <StratHandle Name="Vivado Synthesis Defaults" Flow="Vivado Synthesis 2018"/>
+    <Step Id="synth_design"/>
+  </Strategy>
+</GenRun>
