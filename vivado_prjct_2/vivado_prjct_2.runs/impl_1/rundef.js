@@ -12,9 +12,9 @@ var WshShell = new ActiveXObject( "WScript.Shell" );
 var ProcEnv = WshShell.Environment( "Process" );
 var PathVal = ProcEnv("PATH");
 if ( PathVal.length == 0 ) {
-  PathVal = "/media/sebastian/vivadoUSB/SDK/2018.3/bin:/media/sebastian/vivadoUSB/Vivado/2018.3/ids_lite/ISE/bin/lin64;/media/sebastian/vivadoUSB/Vivado/2018.3/ids_lite/ISE/lib/lin64;/media/sebastian/vivadoUSB/Vivado/2018.3/bin;";
+  PathVal = "/tools/Xilinx/SDK/2018.3/bin:/tools/Xilinx/Vivado/2018.3/ids_lite/ISE/bin/lin64;/tools/Xilinx/Vivado/2018.3/ids_lite/ISE/lib/lin64;/tools/Xilinx/Vivado/2018.3/bin;";
 } else {
-  PathVal = "/media/sebastian/vivadoUSB/SDK/2018.3/bin:/media/sebastian/vivadoUSB/Vivado/2018.3/ids_lite/ISE/bin/lin64;/media/sebastian/vivadoUSB/Vivado/2018.3/ids_lite/ISE/lib/lin64;/media/sebastian/vivadoUSB/Vivado/2018.3/bin;" + PathVal;
+  PathVal = "/tools/Xilinx/SDK/2018.3/bin:/tools/Xilinx/Vivado/2018.3/ids_lite/ISE/bin/lin64;/tools/Xilinx/Vivado/2018.3/ids_lite/ISE/lib/lin64;/tools/Xilinx/Vivado/2018.3/bin;" + PathVal;
 }
 
 ProcEnv("PATH") = PathVal;
@@ -27,7 +27,7 @@ eval( EAInclude(ISEJScriptLib) );
 
 
 // pre-commands:
-ISETouchFile( "init_design", "begin" );
+ISETouchFile( "write_bitstream", "begin" );
 ISEStep( "vivado",
          "-log counter_uart_top_VIO_UART.vdi -applog -m64 -product Vivado -messageDb vivado.pb -mode batch -source counter_uart_top_VIO_UART.tcl -notrace" );
 

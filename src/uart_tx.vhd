@@ -16,7 +16,7 @@ entity uart_tx is
   );
 end entity;
 
-architecture rtl of uart_tx is
+architecture uart_tx_arq of uart_tx is
   constant BIT_TICKS : positive := CLK_FREQ_HZ / BAUD_RATE;
   type state_t is (idle, send_start, send_data, send_stop);
   signal state      : state_t := idle;

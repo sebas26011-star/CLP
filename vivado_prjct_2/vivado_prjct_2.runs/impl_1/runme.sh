@@ -7,20 +7,20 @@
 # 
 
 if [ -z "$PATH" ]; then
-  PATH=/media/sebastian/vivadoUSB/SDK/2018.3/bin:/media/sebastian/vivadoUSB/Vivado/2018.3/ids_lite/ISE/bin/lin64:/media/sebastian/vivadoUSB/Vivado/2018.3/bin
+  PATH=/tools/Xilinx/SDK/2018.3/bin:/tools/Xilinx/Vivado/2018.3/ids_lite/ISE/bin/lin64:/tools/Xilinx/Vivado/2018.3/bin
 else
-  PATH=/media/sebastian/vivadoUSB/SDK/2018.3/bin:/media/sebastian/vivadoUSB/Vivado/2018.3/ids_lite/ISE/bin/lin64:/media/sebastian/vivadoUSB/Vivado/2018.3/bin:$PATH
+  PATH=/tools/Xilinx/SDK/2018.3/bin:/tools/Xilinx/Vivado/2018.3/ids_lite/ISE/bin/lin64:/tools/Xilinx/Vivado/2018.3/bin:$PATH
 fi
 export PATH
 
 if [ -z "$LD_LIBRARY_PATH" ]; then
-  LD_LIBRARY_PATH=/media/sebastian/vivadoUSB/Vivado/2018.3/ids_lite/ISE/lib/lin64
+  LD_LIBRARY_PATH=/tools/Xilinx/Vivado/2018.3/ids_lite/ISE/lib/lin64
 else
-  LD_LIBRARY_PATH=/media/sebastian/vivadoUSB/Vivado/2018.3/ids_lite/ISE/lib/lin64:$LD_LIBRARY_PATH
+  LD_LIBRARY_PATH=/tools/Xilinx/Vivado/2018.3/ids_lite/ISE/lib/lin64:$LD_LIBRARY_PATH
 fi
 export LD_LIBRARY_PATH
 
-HD_PWD='/home/sebastian/Documentos/especializacion embebidos/CLP/CLP/vivado_prjct_2/vivado_prjct_2.runs/impl_1'
+HD_PWD='/home/lilo/Documents/UBA/Materias/B4/CLP/CLP/vivado_prjct_2/vivado_prjct_2.runs/impl_1'
 cd "$HD_PWD"
 
 HD_LOG=runme.log
@@ -37,7 +37,7 @@ EAStep()
 }
 
 # pre-commands:
-/bin/touch .init_design.begin.rst
+/bin/touch .write_bitstream.begin.rst
 EAStep vivado -log counter_uart_top_VIO_UART.vdi -applog -m64 -product Vivado -messageDb vivado.pb -mode batch -source counter_uart_top_VIO_UART.tcl -notrace
 
 

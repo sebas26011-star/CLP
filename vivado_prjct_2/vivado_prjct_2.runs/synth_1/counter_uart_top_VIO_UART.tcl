@@ -17,31 +17,28 @@ proc create_report { reportName command } {
     send_msg_id runtcl-5 warning "$msg"
   }
 }
-set_param synth.incrementalSynthesisCache ./.Xil/Vivado-13097-sebastian-pinto/incrSyn
-set_param project.hsv.suppressChildGraphs 0
-set_msg_config -id {Synth 8-256} -limit 10000
-set_msg_config -id {Synth 8-638} -limit 10000
+set_param xicom.use_bs_reader 1
 create_project -in_memory -part xc7z010clg400-1
 
 set_param project.singleFileAddWarning.threshold 0
 set_param project.compositeFile.enableAutoGeneration 0
 set_param synth.vivado.isSynthRun true
 set_msg_config -source 4 -id {IP_Flow 19-2162} -severity warning -new_severity info
-set_property webtalk.parent_dir {/home/sebastian/Documentos/especializacion embebidos/CLP/CLP/vivado_prjct_2/vivado_prjct_2.cache/wt} [current_project]
-set_property parent.project_path {/home/sebastian/Documentos/especializacion embebidos/CLP/CLP/vivado_prjct_2/vivado_prjct_2.xpr} [current_project]
+set_property webtalk.parent_dir /home/lilo/Documents/UBA/Materias/B4/CLP/CLP/vivado_prjct_2/vivado_prjct_2.cache/wt [current_project]
+set_property parent.project_path /home/lilo/Documents/UBA/Materias/B4/CLP/CLP/vivado_prjct_2/vivado_prjct_2.xpr [current_project]
 set_property default_lib xil_defaultlib [current_project]
 set_property target_language VHDL [current_project]
 set_property board_part digilentinc.com:arty-z7-10:part0:1.1 [current_project]
-set_property ip_output_repo {/home/sebastian/Documentos/especializacion embebidos/CLP/CLP/vivado_prjct_2/vivado_prjct_2.cache/ip} [current_project]
+set_property ip_output_repo /home/lilo/Documents/UBA/Materias/B4/CLP/CLP/vivado_prjct_2/vivado_prjct_2.cache/ip [current_project]
 set_property ip_cache_permissions {read write} [current_project]
 read_vhdl -library xil_defaultlib {
-  {/home/sebastian/Documentos/especializacion embebidos/CLP/CLP/src/uart_rx.vhd}
-  {/home/sebastian/Documentos/especializacion embebidos/CLP/CLP/src/uart_tx.vhd}
-  {/home/sebastian/Documentos/especializacion embebidos/CLP/CLP/src/counter_uart_top.vhd}
-  {/home/sebastian/Documentos/especializacion embebidos/CLP/CLP/src/counter_uart_top_VIO_UART.vhd}
+  /home/lilo/Documents/UBA/Materias/B4/CLP/CLP/src/uart_rx.vhd
+  /home/lilo/Documents/UBA/Materias/B4/CLP/CLP/src/uart_tx.vhd
+  /home/lilo/Documents/UBA/Materias/B4/CLP/CLP/src/counter_uart_top.vhd
+  /home/lilo/Documents/UBA/Materias/B4/CLP/CLP/src/counter_uart_top_VIO_UART.vhd
 }
-read_ip -quiet {{/home/sebastian/Documentos/especializacion embebidos/CLP/CLP/vivado_prjct_2/vivado_prjct_2.srcs/sources_1/ip/counter_uart_VIO/counter_uart_VIO.xci}}
-set_property used_in_implementation false [get_files -all {{/home/sebastian/Documentos/especializacion embebidos/CLP/CLP/vivado_prjct_2/vivado_prjct_2.srcs/sources_1/ip/counter_uart_VIO/counter_uart_VIO.xdc}}]
+read_ip -quiet /home/lilo/Documents/UBA/Materias/B4/CLP/CLP/vivado_prjct_2/vivado_prjct_2.srcs/sources_1/ip/counter_uart_VIO/counter_uart_VIO.xci
+set_property used_in_implementation false [get_files -all /home/lilo/Documents/UBA/Materias/B4/CLP/CLP/vivado_prjct_2/vivado_prjct_2.srcs/sources_1/ip/counter_uart_VIO/counter_uart_VIO.xdc]
 
 # Mark all dcp files as not used in implementation to prevent them from being
 # stitched into the results of this synthesis run. Any black boxes in the
@@ -51,8 +48,8 @@ set_property used_in_implementation false [get_files -all {{/home/sebastian/Docu
 foreach dcp [get_files -quiet -all -filter file_type=="Design\ Checkpoint"] {
   set_property used_in_implementation false $dcp
 }
-read_xdc {{/home/sebastian/Documentos/especializacion embebidos/CLP/CLP/constraints/arty_z7_10.xdc}}
-set_property used_in_implementation false [get_files {{/home/sebastian/Documentos/especializacion embebidos/CLP/CLP/constraints/arty_z7_10.xdc}}]
+read_xdc /home/lilo/Documents/UBA/Materias/B4/CLP/CLP/constraints/arty_z7_10.xdc
+set_property used_in_implementation false [get_files /home/lilo/Documents/UBA/Materias/B4/CLP/CLP/constraints/arty_z7_10.xdc]
 
 read_xdc dont_touch.xdc
 set_property used_in_implementation false [get_files dont_touch.xdc]

@@ -1,8 +1,8 @@
 Copyright 1986-2018 Xilinx, Inc. All Rights Reserved.
 -------------------------------------------------------------------------------------------------------
 | Tool Version : Vivado v.2018.3 (lin64) Build 2405991 Thu Dec  6 23:36:41 MST 2018
-| Date         : Wed Oct  7 15:36:34 2026
-| Host         : sebastian-pinto running 64-bit Ubuntu 22.04.5 LTS
+| Date         : Sun Oct 11 10:11:56 2026
+| Host         : lilo running 64-bit Ubuntu 24.04.4 LTS
 | Command      : report_clock_utilization -file counter_uart_top_VIO_UART_clock_utilization_routed.rpt
 | Design       : counter_uart_top_VIO_UART
 | Device       : 7z010-clg400
