@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Informe técnico — Contador AXI4-Lite</title>
+<style>
+:root{--navy:#10283e;--blue:#176c91;--cyan:#2aaec1;--green:#43845c;--ink:#172634;--muted:#536576;--line:#cbd7df;--pale:#eef5f8;--palegreen:#edf6ef;--gold:#a76d17}
+*{box-sizing:border-box}html{background:#e7edf1}body{margin:0;color:var(--ink);font:11pt/1.52 Arial,Helvetica,sans-serif}
+.document{max-width:900px;margin:28px auto;background:#fff;box-shadow:0 8px 32px #10283e22}
+.page{padding:58px 66px;min-height:1050px;position:relative;page-break-after:always;break-after:page}
+.page:last-child{page-break-after:auto;break-after:auto}.cover{min-height:1050px;background:linear-gradient(145deg,#10283e,#164967 70%,#1b7188);color:#fff;display:flex;flex-direction:column;justify-content:space-between}
+.cover .kicker{color:#a7e4eb;font-size:10pt;letter-spacing:.15em;text-transform:uppercase;font-weight:bold}.cover h1{font-size:36pt;line-height:1.08;letter-spacing:-.03em;max-width:680px;margin:80px 0 22px}.cover .subtitle{font-size:17pt;color:#d6e9f1;max-width:650px}.cover .meta{border-top:1px solid #8ab4c777;padding-top:22px;color:#d4e2eb}.cover .meta div{margin:5px 0}
+h1,h2,h3{color:var(--navy);line-height:1.2}h2{font-size:22pt;margin:0 0 17px;border-bottom:2px solid var(--cyan);padding-bottom:9px}h3{font-size:14pt;margin:20px 0 8px}p{margin:7px 0 12px}ul,ol{padding-left:23px;margin:8px 0 14px}li{margin:4px 0}.section-tag{text-transform:uppercase;letter-spacing:.13em;font-size:9pt;color:var(--blue);font-weight:bold;margin-bottom:7px}.lead{font-size:13pt;color:#30495e}.callout{border-left:4px solid var(--cyan);background:var(--pale);padding:13px 16px;margin:14px 0;border-radius:0 8px 8px 0}.warning{border-left-color:#d29b3e;background:#fff8e9}.greenbox{border-left-color:var(--green);background:var(--palegreen)}
+.grid{display:grid;gap:14px}.two{grid-template-columns:1fr 1fr}.three{grid-template-columns:repeat(3,1fr)}.box{border:1px solid var(--line);border-radius:9px;padding:14px 16px;background:#fff}.box h3{margin-top:0}.small{font-size:9pt;color:var(--muted)}.mono{font-family:Consolas,Menlo,monospace;color:#15536b}.tag{display:inline-block;padding:3px 8px;border-radius:20px;background:#e7f3f5;color:#145d74;font-size:9pt;font-weight:bold;margin:2px}
+table{border-collapse:collapse;width:100%;margin:12px 0 16px;font-size:10pt}th{background:var(--navy);color:#fff;text-align:left;padding:9px 10px}td{border-bottom:1px solid var(--line);padding:8px 10px;vertical-align:top}tbody tr:nth-child(even){background:#f5f8fa}td.code{font-family:Consolas,Menlo,monospace;color:#1d644b;white-space:nowrap}.diagram{border:1px solid var(--line);border-radius:10px;background:#fafdff;padding:10px;margin:12px 0 8px}.diagram svg{width:100%;height:auto}.svgt{font:700 15px Arial;fill:#10283e}.svgs{font:12px Arial;fill:#435a6c}.svgb{fill:#edf5f8;stroke:#39738f;stroke-width:2}.svgp{fill:#eef6ef;stroke:#56845f;stroke-width:2}.svgline{fill:none;stroke:#167b9c;stroke-width:3}.svgsig{fill:none;stroke:#4c8a54;stroke-width:2.5}.svgreset{fill:none;stroke:#ad741c;stroke-width:2;stroke-dasharray:6 5}
+.footer{position:absolute;bottom:28px;left:66px;right:66px;border-top:1px solid var(--line);padding-top:7px;display:flex;justify-content:space-between;color:#6e7d89;font-size:8.5pt}.cover .footer{border-color:#8ab4c777;color:#d4e2eb}.note{font-size:9.5pt;color:var(--muted)}.status{font-weight:bold;color:#8b5c11}
+@media(max-width:720px){.document{margin:0;box-shadow:none}.page{padding:34px 24px;min-height:0}.cover{min-height:100vh}.two,.three{grid-template-columns:1fr}.footer{position:static;margin-top:30px}.cover .footer{margin-top:0}}
+@media print{html{background:#fff}body{font-size:10pt}.document{max-width:none;margin:0;box-shadow:none}.page{height:10.2in;min-height:0;padding:.55in .62in;overflow:hidden}.cover{height:10.2in}.footer{left:.62in;right:.62in;bottom:.24in}a{color:inherit;text-decoration:none}}
+</style></head>
+<body><main class="document">
+<section class="page cover">
+  <div><div class="kicker">Microarquitecturas y Softcores · Trabajo final</div>
+    <h1>Contador programable como periférico AXI4-Lite</h1>
+    <p class="subtitle">Integración de un contador ascendente y descendente en el sistema Zynq-7000 de la Arty Z7-10, con control desde el ARM y consola UART.</p>
+    <div style="margin-top:28px"><span class="tag">VHDL</span><span class="tag">Vivado 2018.3</span><span class="tag">SDK</span><span class="tag">AXI4-Lite</span><span class="tag">ILA</span></div>
+  </div>
+  <div class="meta"><div><strong>Estudiante:</strong> Sebastian Pinto</div><div><strong>Asignatura:</strong> Microarquitecturas y Softcores</div><div><strong>Plataforma:</strong> Digilent Arty Z7-10 · XC7Z010</div><div><strong>Fecha:</strong> 13-12-2026 </div></div>
+  <div class="footer"><span>Informe técnico</span><span>1</span></div>
+</section>
+
+<section class="page">
+  <div class="section-tag">01 · Resumen</div><h2>Qué se implementó</h2>
+  <p class="lead">Se creó un periférico personalizado AXI4-Lite que conserva el contador de 8 bits y permite que el procesador ARM Cortex-A9 del Zynq configure su sentido, habilitación, periodo y valor inicial mediante registros mapeados en memoria.</p>
+  <p>El sistema se desarrolló en un proyecto Vivado separado del diseño UART original. El IP se empaquetó, se agregó al Block Design junto con el ZYNQ7 Processing System y un ILA, y se generó el bitstream para la Arty Z7-10. La aplicación bare-metal en C configura y consulta el contador a través de AXI.</p>
+  <div class="callout greenbox"><strong>Control interactivo previsto:</strong> la terminal envía letras por el UART del PS; el programa C las interpreta y escribe el registro CONTROL del IP por AXI4-Lite. La versión C con este intérprete ya fue incorporada al código fuente, pero falta recompilarla y ejecutarla en la placa.</div>
+  <h3>Diseño anterior y cambio realizado</h3>
+  <div class="grid two">
+    <article class="box"><h3>Diseño VHDL anterior</h3><p>El módulo <span class="mono">counter_uart_top</span> instancia receptor y transmisor UART. Decodifica comandos ASCII: <strong>U</strong> (ascendente), <strong>D</strong> (descendente), <strong>S</strong> (marcha), <strong>P</strong> (pausa) y <strong>R</strong> (reinicio y pausa). El contador de 8 bits se actualiza mediante un divisor de ciclos.</p><p class="small">Valores por defecto originales: reloj de 125 MHz y un cambio de cuenta por segundo.</p></article>
+    <article class="box"><h3>Sistema nuevo</h3><p>El contador se encapsula en <span class="mono">counter_axi_lite</span>. La UART de consola termina en el PS, el ARM interpreta los comandos y el bus AXI4-Lite conecta el procesador con el IP dentro del PL.</p><p class="small">El IP usa FCLK_CLK0 a 100 MHz. La aplicación programa PERIOD = 100 000 000 ciclos para mantener un periodo de un segundo.</p></article>
+  </div>
+  <h3>Elementos del proyecto</h3>
+  <ul><li><strong>RTL:</strong> <span class="mono">axi_counter/rtl/counter_axi_lite.vhd</span></li><li><strong>IP personalizado:</strong> <span class="mono">counter_axi_lite</span>, versión 1.0, interfaz esclava AXI4-Lite de 32 bits.</li><li><strong>Block Design:</strong> <span class="mono">system_bd</span>, con ZYNQ7 PS, AXI Interconnect, periférico, reset y ILA.</li><li><strong>Aplicación C:</strong> <span class="mono">counter_axi_app</span>, acceso a registros con <span class="mono">Xil_In32</span> / <span class="mono">Xil_Out32</span> y consola UART.</li></ul>
+  <div class="footer"><span>Proyecto contador AXI4-Lite · Arty Z7-10</span><span>2</span></div>
+</section>
+
+<section class="page">
+  <div class="section-tag">02 · Arquitectura del sistema</div><h2>Diagrama en bloques del circuito</h2>
+  <div class="diagram"><svg viewBox="0 0 1000 445" role="img" aria-label="Terminal por UART al Zynq PS, AXI Interconnect al IP contador, y señales ILA">
+    <defs><marker id="arr1" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0 0L10 4L0 8z" fill="#167b9c"/></marker><marker id="arr2" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0 0L10 4L0 8z" fill="#4c8a54"/></marker></defs>
+    <rect class="svgb" x="20" y="118" width="168" height="100" rx="13"/><text class="svgt" x="104" y="154" text-anchor="middle">Terminal</text><text class="svgs" x="104" y="179" text-anchor="middle">minicom · 115200</text><text class="svgs" x="104" y="199" text-anchor="middle">U / D / S / P / R</text>
+    <rect class="svgb" x="238" y="74" width="250" height="190" rx="14"/><text class="svgt" x="363" y="111" text-anchor="middle">ZYNQ7 Processing System</text><text class="svgs" x="363" y="143" text-anchor="middle">UART0 ↔ aplicación C en ARM</text><text class="svgs" x="363" y="174" text-anchor="middle">ARM Cortex-A9</text><text class="svgs" x="363" y="202" text-anchor="middle">M_AXI_GP0 · maestro</text><text class="svgs" x="363" y="231" text-anchor="middle">FCLK_CLK0 · 100 MHz</text>
+    <rect class="svgb" x="550" y="113" width="185" height="112" rx="14"/><text class="svgt" x="642" y="153" text-anchor="middle">AXI Interconnect</text><text class="svgs" x="642" y="182" text-anchor="middle">enrutamiento AXI</text><text class="svgs" x="642" y="204" text-anchor="middle">S00 → M00</text>
+    <rect class="svgp" x="793" y="77" width="187" height="183" rx="14"/><text class="svgt" x="886" y="114" text-anchor="middle">counter_axi_lite</text><text class="svgs" x="886" y="146" text-anchor="middle">s_axi · esclavo</text><text class="svgs" x="886" y="174" text-anchor="middle">Registros + contador</text><text class="svgs" x="886" y="202" text-anchor="middle">debug_count[7:0]</text><text class="svgs" x="886" y="229" text-anchor="middle">enable · up · tick</text>
+    <rect class="svgp" x="793" y="328" width="187" height="68" rx="13"/><text class="svgt" x="886" y="358" text-anchor="middle">ILA</text><text class="svgs" x="886" y="381" text-anchor="middle">captura de señales internas</text>
+    <path class="svgline" marker-end="url(#arr1)" d="M188 161H238"/><text class="svgs" x="212" y="147" text-anchor="middle">UART</text>
+    <path class="svgline" marker-end="url(#arr1)" d="M488 183H550"/><text class="svgs" x="519" y="170" text-anchor="middle">AXI GP0</text><path class="svgline" marker-end="url(#arr1)" d="M735 169H793"/>
+    <path class="svgsig" d="M363 264V301H640V251"/><path class="svgsig" d="M642 225V301H793"/><text class="svgs" x="523" y="322" text-anchor="middle">FCLK_CLK0 compartido con interconnect, IP e ILA</text>
+    <path class="svgreset" d="M363 264V352H550V225"/><path class="svgreset" d="M550 352H793"/><text class="svgs" x="670" y="375" text-anchor="middle">FCLK_RESET0_N → Processor System Reset → peripheral_aresetn</text>
+    <path class="svgsig" marker-end="url(#arr2)" d="M886 260V328"/>
+    <text class="svgs" x="245" y="414">DDR y FIXED_IO del PS se conectan a los puertos externos del diseño de la placa.</text>
+  </svg></div>
+  <p>El Zynq PS contiene el ARM y entrega el reloj de PL FCLK_CLK0. Su puerto maestro M_AXI_GP0 llega a la entrada S00_AXI del AXI Interconnect. La salida M00_AXI del interconnect se conecta al puerto s_axi del IP. El bloque Processor System Reset distribuye el reset de periféricos, activo en bajo, hacia el interconnect y el contador. El ILA usa FCLK_CLK0 como reloj de muestreo.</p>
+  <div class="callout"><strong>Direccionamiento:</strong> el segmento del esclavo se asignó en <span class="mono">0x43C00000</span>, dentro del espacio de direcciones de datos del procesador.</div>
+  <div class="footer"><span>Conexiones según el Block Design system_bd</span><span>3</span></div>
+</section>
+
+<section class="page">
+  <div class="section-tag">03 · Detalle del periférico</div><h2>Diagrama interno conceptual del IP</h2>
+  <div class="diagram"><svg viewBox="0 0 1000 450" role="img" aria-label="Canales AXI a decodificador de registros, control del contador y señales ILA">
+    <defs><marker id="arr3" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0 0L10 4L0 8z" fill="#167b9c"/></marker><marker id="arr4" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0 0L10 4L0 8z" fill="#4c8a54"/></marker></defs>
+    <rect class="svgb" x="20" y="139" width="215" height="174" rx="14"/><text class="svgt" x="127" y="176" text-anchor="middle">AXI4-Lite s_axi</text><text class="svgs" x="127" y="207" text-anchor="middle">AW / W / B</text><text class="svgs" x="127" y="233" text-anchor="middle">AR / R</text><text class="svgs" x="127" y="263" text-anchor="middle">bus 32 bits</text><text class="svgs" x="127" y="288" text-anchor="middle">WSTRB por byte</text>
+    <rect class="svgb" x="296" y="130" width="220" height="190" rx="14"/><text class="svgt" x="406" y="171" text-anchor="middle">Control AXI</text><text class="svgs" x="406" y="203" text-anchor="middle">retención AW/W</text><text class="svgs" x="406" y="231" text-anchor="middle">decodificador de offset</text><text class="svgs" x="406" y="259" text-anchor="middle">respuestas OKAY</text><text class="svgs" x="406" y="288" text-anchor="middle">lectura / escritura</text>
+    <rect class="svgp" x="579" y="80" width="186" height="235" rx="14"/><text class="svgt" x="672" y="117" text-anchor="middle">Registros</text><text class="svgs" x="672" y="151" text-anchor="middle">CONTROL</text><text class="svgs" x="672" y="178" text-anchor="middle">COUNT</text><text class="svgs" x="672" y="205" text-anchor="middle">PERIOD</text><text class="svgs" x="672" y="232" text-anchor="middle">STATUS / ID</text><text class="svgs" x="672" y="278" text-anchor="middle">reset / dirección</text>
+    <rect class="svgp" x="815" y="119" width="165" height="151" rx="14"/><text class="svgt" x="897" y="158" text-anchor="middle">Contador</text><text class="svgs" x="897" y="189" text-anchor="middle">divisor PERIOD</text><text class="svgs" x="897" y="216" text-anchor="middle">cuenta de 8 bits</text><text class="svgs" x="897" y="244" text-anchor="middle">↑ o ↓</text>
+    <rect class="svgb" x="585" y="356" width="390" height="66" rx="13"/><text class="svgt" x="780" y="384" text-anchor="middle">Salidas de depuración hacia ILA</text><text class="svgs" x="780" y="407" text-anchor="middle">debug_count · debug_enable · debug_up · debug_tick</text>
+    <path class="svgline" marker-end="url(#arr3)" d="M235 226H296"/><path class="svgline" marker-end="url(#arr3)" d="M516 226H579"/><path class="svgline" marker-end="url(#arr3)" d="M765 195H815"/>
+    <path class="svgsig" marker-end="url(#arr4)" d="M897 270V328H780V356"/><path class="svgsig" marker-end="url(#arr4)" d="M672 315V356"/><text class="svgs" x="270" y="211" text-anchor="middle">lectura/escritura</text><text class="svgs" x="790" y="345" text-anchor="middle">observabilidad</text>
+  </svg></div>
+  <h3>Comportamiento del contador</h3>
+  <ul><li>En reset, el contador y el divisor se ponen a cero; el periodo vuelve al valor genérico de 125 000 000 ciclos.</li><li>La aplicación configura el periodo a 100 000 000 ciclos, que corresponde a 1 s con FCLK_CLK0 de 100 MHz.</li><li>Cuando CONTROL.ENABLE = 1, el divisor produce un tick al alcanzar PERIOD; el contador de 8 bits incrementa o decrementa según CONTROL.UP.</li><li>El conteo es modular: después de 255 pasa a 0 al incrementar; desde 0 pasa a 255 al decrementar.</li></ul>
+  <h3>Mapa de registros (offsets desde 0x43C00000)</h3>
+  <table><thead><tr><th>Offset</th><th>Registro</th><th>Acceso</th><th>Definición</th></tr></thead><tbody>
+    <tr><td class="code">0x00</td><td>CONTROL</td><td>R/W</td><td>Bit 0: ENABLE; bit 1: UP (1 ascendente, 0 descendente); escribir 1 en bit 2 genera reset.</td></tr>
+    <tr><td class="code">0x04</td><td>COUNT</td><td>R/W</td><td>Valor de 8 bits en [7:0]. La escritura carga el contador.</td></tr>
+    <tr><td class="code">0x08</td><td>PERIOD</td><td>R/W</td><td>Ciclos entre ticks. El hardware ignora una escritura que produciría cero.</td></tr>
+    <tr><td class="code">0x0C</td><td>STATUS</td><td>R</td><td>Bit 0: enable; bit 1: dirección; bit 2: tick de un ciclo.</td></tr>
+    <tr><td class="code">0x10</td><td>ID</td><td>R</td><td>Constante <span class="mono">0x434E5401</span>.</td></tr>
+  </tbody></table>
+  <div class="footer"><span>RTL y direccionamiento de la IP</span><span>4</span></div>
+</section>
+
+<section class="page">
+  <div class="section-tag">04 · Consola y validación</div><h2>Control UART desde la terminal</h2>
+  <p>La UART de consola del Zynq está conectada al terminal remoto. La aplicación C usa la UART PS 0 como STDIN/STDOUT. Cada carácter recibido se convierte en una operación AXI; el programa consulta COUNT y STATUS periódicamente y devuelve los datos por la misma consola.</p>
+  <table><thead><tr><th>Comando</th><th>Operación del software</th><th>Resultado esperado</th></tr></thead><tbody>
+    <tr><td class="code">U</td><td>Escribe CONTROL con dirección ascendente.</td><td>Cuenta en sentido ascendente.</td></tr><tr><td class="code">D</td><td>Escribe CONTROL con dirección descendente.</td><td>Cuenta en sentido descendente.</td></tr><tr><td class="code">S</td><td>Activa ENABLE.</td><td>Reanuda el conteo.</td></tr><tr><td class="code">P</td><td>Desactiva ENABLE.</td><td>La cuenta queda pausada.</td></tr><tr><td class="code">R</td><td>Escribe el bit reset y pausa.</td><td>COUNT vuelve a cero.</td></tr><tr><td class="code">?</td><td>Imprime la ayuda.</td><td>Lista de comandos.</td></tr>
+  </tbody></table>
+  <p><strong>Terminal:</strong> minicom a 115200 baudios, usando el dispositivo serial que asigne el servidor remoto (por ejemplo, <span class="mono">/dev/ttyUSB7</span>). La tecla se procesa al recibirla; no es necesario pulsar Enter. El programa también imprime el valor actual y el registro STATUS cada 250 ms.</p>
+  <h3>Instrumentación ILA</h3>
+  <table><thead><tr><th>Probe</th><th>Ancho</th><th>Señal</th><th>Qué permite comprobar</th></tr></thead><tbody>
+    <tr><td>probe0</td><td>8</td><td>debug_count</td><td>Valor completo del contador.</td></tr><tr><td>probe1</td><td>1</td><td>debug_enable</td><td>Marcha / pausa.</td></tr><tr><td>probe2</td><td>1</td><td>debug_up</td><td>Sentido de conteo.</td></tr><tr><td>probe3</td><td>1</td><td>debug_tick</td><td>Instante de actualización del contador.</td></tr>
+  </tbody></table>
+  <div class="callout warning"><strong>Estado de validación:</strong> síntesis e implementación del diseño PL finalizaron; se generó y programó el bitstream. La versión inicial de la aplicación C compiló. El intérprete UART se agregó después y aún requiere recompilación. La ejecución remota está pendiente: SDK 2018.3 informa un error de acceso DAP al ARM mientras el hw_server remoto reporta versión 2025.2. Por esta razón todavía no hay captura ILA ni salida de la nueva aplicación que presentar como validación.</div>
+  <h3>Capturas de simulaciones</h3>
+  <p>No se incluyen capturas de simulaciones en este documento. queda a la espera de activacion de la placa</p>
+  <div class="footer"><span>La ejecución ARM y la captura ILA quedan como pruebas pendientes</span><span>5</span></div>
+</section>
+
+<section class="page">
+  <div class="section-tag">05 · Recursos FPGA</div><h2>Uso de recursos de la FPGA</h2>
+  <p>Los valores siguientes se tomaron del informe de utilización de Vivado para <span class="mono">system_bd_wrapper</span>, dispositivo <span class="mono">7z010clg400-1</span>, estado <em>Fully Placed</em>. Corresponden al diseño implementado con el PS, AXI Interconnect, IP del contador, ILA y lógica de depuración.</p>
+  <table><thead><tr><th>Recurso</th><th>Usado</th><th>Disponible</th><th>Utilización</th><th>Detalle</th></tr></thead><tbody>
+    <tr><td>Slice LUTs</td><td>1 805</td><td>17 600</td><td>10,26 %</td><td>1 639 como lógica; 166 como memoria distribuida / shift register.</td></tr>
+    <tr><td>Slice Registers</td><td>2 526</td><td>35 200</td><td>7,18 %</td><td>Todos reportados como flip-flops; 0 latches.</td></tr>
+    <tr><td>Slices</td><td>823</td><td>4 400</td><td>18,70 %</td><td>527 SLICEL y 296 SLICEM.</td></tr>
+    <tr><td>Block RAM Tile</td><td>0,5</td><td>60</td><td>0,83 %</td><td>Equivale a 1 RAMB18E1.</td></tr>
+    <tr><td>DSP</td><td>0</td><td>80</td><td>0,00 %</td><td>No se usan bloques DSP.</td></tr>
+    <tr><td>BUFGCTRL</td><td>2</td><td>32</td><td>6,25 %</td><td>Reloj de sistema y reloj de debug.</td></tr>
+    <tr><td>Bonded IOB</td><td>0</td><td>100</td><td>0,00 %</td><td>No se usaron puertos de usuario del PL.</td></tr>
+  </tbody></table>
+  <div class="grid two">
+    <article class="box"><h3>Lectura del resultado</h3><p>La lógica programable usa aproximadamente 10,3 % de las LUT y 7,2 % de los registros disponibles. El informe muestra un RAMB18 para la instrumentación de depuración. El contador y su mapa de registros no requieren DSP.</p></article>
+    <article class="box"><h3>Alcance de la tabla</h3><p>La tabla describe el sistema PL completo instrumentado con ILA; no es una medición aislada del contador. El PS es un bloque duro del Zynq y parte de sus recursos dedicados no se contabiliza como LUT/FF programables.</p></article>
+  </div>
+  <p class="small"><strong>Fuente:</strong> <span class="mono">axi_counter/vivado_counter_axi/contador_axi.runs/impl_1/system_bd_wrapper_utilization_placed.rpt</span> · Vivado 2018.3 · Reporte generado durante la implementación.</p>
+  <h3>Resumen</h3>
+  <p>El trabajo creó un periférico AXI4-Lite reutilizable y lo integró con el Zynq PS en un Block Design. El flujo de uso previsto es terminal UART → aplicación ARM → AXI4-Lite → contador; el ILA permite observar internamente la cuenta, habilitación, dirección y tick sin depender de indicadores físicos. El bitstream está implementado y programado; las pruebas con la aplicación interactiva y la captura del ILA quedan pendientes de resolver el acceso JTAG/DAP remoto.</p>
+
+</section>
+</main></body></html>

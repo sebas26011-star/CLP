@@ -1,3 +1,6 @@
+# NOTA:
+## Los archivos correspondientes a la materia MyS, se encuentran en la carpera "axi_counter"
+
 # Contador UART — Arty Z7-10
 
 Implementación VHDL de un contador binario ascendente/descendente, controlado mediante UART.

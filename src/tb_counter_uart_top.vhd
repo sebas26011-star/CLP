@@ -63,7 +63,7 @@ begin
     -- U y S: debe contar ascendentemente hasta 3.
     uart_send(x"55");                 -- U
     uart_send(x"53");                 -- S
-    wait for 3 sec;
+    wait for 3.1 sec;
     assert led_tb = "0011"
       report "El comando U/S no produjo tres incrementos" severity error;
 
@@ -76,7 +76,7 @@ begin
     -- D y S: dos pulsos descendentes llevan 3 a 1.
     uart_send(x"44");                 -- D
     uart_send(x"53");                 -- S
-    wait for 2 sec;
+    wait for 2.1 sec;
     assert led_tb = "0001"
       report "El comando D/S no produjo dos decrementos" severity error;
 

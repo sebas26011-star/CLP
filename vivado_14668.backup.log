@@ -1,0 +1,393 @@
+#-----------------------------------------------------------
+# Vivado v2018.3 (64-bit)
+# SW Build 2405991 on Thu Dec  6 23:36:41 MST 2018
+# IP Build 2404404 on Fri Dec  7 01:43:56 MST 2018
+# Start of session at: Mon Dec  7 14:17:18 2026
+# Process ID: 14668
+# Current directory: /home/sebastian/Documentos/especializacion_embebidos/CLP/CLP
+# Command line: vivado /home/sebastian/Documentos/especializacion_embebidos/CLP/CLP/axi_counter/vivado_counter_axi/contador_axi.xpr
+# Log file: /home/sebastian/Documentos/especializacion_embebidos/CLP/CLP/vivado.log
+# Journal file: /home/sebastian/Documentos/especializacion_embebidos/CLP/CLP/vivado.jou
+#-----------------------------------------------------------
+start_gui
+open_project /home/sebastian/Documentos/especializacion_embebidos/CLP/CLP/axi_counter/vivado_counter_axi/contador_axi.xpr
+Scanning sources...
+Finished scanning sources
+INFO: [IP_Flow 19-234] Refreshing IP repositories
+INFO: [IP_Flow 19-1704] No user IP repositories specified
+INFO: [IP_Flow 19-2313] Loaded Vivado IP repository '/media/sebastian/vivadoUSB/Vivado/2018.3/data/ip'.
+update_compile_order -fileset sources_1
+synth_design -rtl -name rtl_1
+Command: synth_design -rtl -name rtl_1
+Starting synth_design
+Using part: xc7z010clg400-1
+Top: counter_axi_lite
+---------------------------------------------------------------------------------
+Starting RTL Elaboration : Time (s): cpu = 00:00:01 ; elapsed = 00:00:01 . Memory (MB): peak = 6486.891 ; gain = 45.852 ; free physical = 5988 ; free virtual = 14970
+---------------------------------------------------------------------------------
+ERROR: [Synth 8-1779] cannot read from 'out' object s_axi_awready ; use 'buffer' or 'inout' [/home/sebastian/Documentos/especializacion_embebidos/CLP/CLP/axi_counter/rtl/counter_axi_lite.vhd:139]
+ERROR: [Synth 8-1779] cannot read from 'out' object s_axi_wready ; use 'buffer' or 'inout' [/home/sebastian/Documentos/especializacion_embebidos/CLP/CLP/axi_counter/rtl/counter_axi_lite.vhd:145]
+ERROR: [Synth 8-1779] cannot read from 'out' object s_axi_arready ; use 'buffer' or 'inout' [/home/sebastian/Documentos/especializacion_embebidos/CLP/CLP/axi_counter/rtl/counter_axi_lite.vhd:193]
+INFO: [Synth 8-2810] unit rtl ignored due to previous errors [/home/sebastian/Documentos/especializacion_embebidos/CLP/CLP/axi_counter/rtl/counter_axi_lite.vhd:39]
+---------------------------------------------------------------------------------
+Finished RTL Elaboration : Time (s): cpu = 00:00:01 ; elapsed = 00:00:02 . Memory (MB): peak = 6529.641 ; gain = 88.602 ; free physical = 5968 ; free virtual = 14952
+---------------------------------------------------------------------------------
+RTL Elaboration failed
+1 Infos, 0 Warnings, 0 Critical Warnings and 4 Errors encountered.
+synth_design failed
+ERROR: [Vivado_Tcl 4-5] Elaboration failed - please see the console for details
+synth_design -rtl -name rtl_1
+Command: synth_design -rtl -name rtl_1
+Starting synth_design
+Using part: xc7z010clg400-1
+Top: counter_axi_lite
+---------------------------------------------------------------------------------
+Starting RTL Elaboration : Time (s): cpu = 00:00:00.92 ; elapsed = 00:00:01 . Memory (MB): peak = 6533.641 ; gain = 0.000 ; free physical = 6076 ; free virtual = 15056
+---------------------------------------------------------------------------------
+ERROR: [Synth 8-1779] cannot read from 'out' object s_axi_awready ; use 'buffer' or 'inout' [/home/sebastian/Documentos/especializacion_embebidos/CLP/CLP/axi_counter/rtl/counter_axi_lite.vhd:139]
+ERROR: [Synth 8-1779] cannot read from 'out' object s_axi_wready ; use 'buffer' or 'inout' [/home/sebastian/Documentos/especializacion_embebidos/CLP/CLP/axi_counter/rtl/counter_axi_lite.vhd:145]
+ERROR: [Synth 8-1779] cannot read from 'out' object s_axi_arready ; use 'buffer' or 'inout' [/home/sebastian/Documentos/especializacion_embebidos/CLP/CLP/axi_counter/rtl/counter_axi_lite.vhd:193]
+INFO: [Synth 8-2810] unit rtl ignored due to previous errors [/home/sebastian/Documentos/especializacion_embebidos/CLP/CLP/axi_counter/rtl/counter_axi_lite.vhd:39]
+---------------------------------------------------------------------------------
+Finished RTL Elaboration : Time (s): cpu = 00:00:01 ; elapsed = 00:00:01 . Memory (MB): peak = 6533.641 ; gain = 0.000 ; free physical = 6045 ; free virtual = 15025
+---------------------------------------------------------------------------------
+RTL Elaboration failed
+1 Infos, 0 Warnings, 0 Critical Warnings and 4 Errors encountered.
+synth_design failed
+ERROR: [Vivado_Tcl 4-5] Elaboration failed - please see the console for details
+synth_design -rtl -name rtl_1
+Command: synth_design -rtl -name rtl_1
+Starting synth_design
+Using part: xc7z010clg400-1
+Top: counter_axi_lite
+---------------------------------------------------------------------------------
+Starting RTL Elaboration : Time (s): cpu = 00:00:00.87 ; elapsed = 00:00:01 . Memory (MB): peak = 6549.656 ; gain = 0.000 ; free physical = 6072 ; free virtual = 15055
+---------------------------------------------------------------------------------
+INFO: [Synth 8-638] synthesizing module 'counter_axi_lite' [/home/sebastian/Documentos/especializacion_embebidos/CLP/CLP/axi_counter/rtl/counter_axi_lite.vhd:39]
+	Parameter C_S_AXI_ADDR_WIDTH bound to: 6 - type: integer 
+	Parameter C_S_AXI_DATA_WIDTH bound to: 32 - type: integer 
+	Parameter C_DEFAULT_PERIOD bound to: 125000000 - type: integer 
+WARNING: [Synth 8-6014] Unused sequential element v_counter_override_reg was removed.  [/home/sebastian/Documentos/especializacion_embebidos/CLP/CLP/axi_counter/rtl/counter_axi_lite.vhd:135]
+WARNING: [Synth 8-6014] Unused sequential element v_awaddr_reg was removed.  [/home/sebastian/Documentos/especializacion_embebidos/CLP/CLP/axi_counter/rtl/counter_axi_lite.vhd:140]
+WARNING: [Synth 8-6014] Unused sequential element v_wdata_reg was removed.  [/home/sebastian/Documentos/especializacion_embebidos/CLP/CLP/axi_counter/rtl/counter_axi_lite.vhd:141]
+WARNING: [Synth 8-6014] Unused sequential element v_wstrb_reg was removed.  [/home/sebastian/Documentos/especializacion_embebidos/CLP/CLP/axi_counter/rtl/counter_axi_lite.vhd:142]
+WARNING: [Synth 8-6014] Unused sequential element v_aw_done_reg was removed.  [/home/sebastian/Documentos/especializacion_embebidos/CLP/CLP/axi_counter/rtl/counter_axi_lite.vhd:143]
+WARNING: [Synth 8-6014] Unused sequential element v_w_done_reg was removed.  [/home/sebastian/Documentos/especializacion_embebidos/CLP/CLP/axi_counter/rtl/counter_axi_lite.vhd:144]
+WARNING: [Synth 8-6014] Unused sequential element merged_reg was removed.  [/home/sebastian/Documentos/especializacion_embebidos/CLP/CLP/axi_counter/rtl/counter_axi_lite.vhd:166]
+INFO: [Synth 8-256] done synthesizing module 'counter_axi_lite' (1#1) [/home/sebastian/Documentos/especializacion_embebidos/CLP/CLP/axi_counter/rtl/counter_axi_lite.vhd:39]
+WARNING: [Synth 8-3917] design counter_axi_lite has port s_axi_bresp[1] driven by constant 0
+WARNING: [Synth 8-3917] design counter_axi_lite has port s_axi_bresp[0] driven by constant 0
+WARNING: [Synth 8-3917] design counter_axi_lite has port s_axi_rresp[1] driven by constant 0
+WARNING: [Synth 8-3917] design counter_axi_lite has port s_axi_rresp[0] driven by constant 0
+WARNING: [Synth 8-3331] design counter_axi_lite has unconnected port s_axi_araddr[1]
+WARNING: [Synth 8-3331] design counter_axi_lite has unconnected port s_axi_araddr[0]
+---------------------------------------------------------------------------------
+Finished RTL Elaboration : Time (s): cpu = 00:00:01 ; elapsed = 00:00:01 . Memory (MB): peak = 6549.656 ; gain = 0.000 ; free physical = 6036 ; free virtual = 15019
+---------------------------------------------------------------------------------
+
+Report Check Netlist: 
++------+------------------+-------+---------+-------+------------------+
+|      |Item              |Errors |Warnings |Status |Description       |
++------+------------------+-------+---------+-------+------------------+
+|1     |multi_driven_nets |      0|        0|Passed |Multi driven nets |
++------+------------------+-------+---------+-------+------------------+
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:01 ; elapsed = 00:00:01 . Memory (MB): peak = 6549.656 ; gain = 0.000 ; free physical = 6038 ; free virtual = 15021
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 1 : Time (s): cpu = 00:00:01 ; elapsed = 00:00:01 . Memory (MB): peak = 6549.656 ; gain = 0.000 ; free physical = 6038 ; free virtual = 15021
+---------------------------------------------------------------------------------
+INFO: [Device 21-403] Loading part xc7z010clg400-1
+INFO: [Project 1-570] Preparing netlist for logic optimization
+INFO: [Opt 31-141] Inserted 4 OBUFs to IO ports without IO buffers.
+
+Processing XDC Constraints
+Initializing timing engine
+Completed Processing XDC Constraints
+
+INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 6883.703 ; gain = 0.000 ; free physical = 5806 ; free virtual = 14821
+INFO: [Project 1-111] Unisim Transformation Summary:
+No Unisim elements were transformed.
+
+RTL Elaboration Complete:  : Time (s): cpu = 00:00:07 ; elapsed = 00:00:05 . Memory (MB): peak = 6922.230 ; gain = 372.574 ; free physical = 5689 ; free virtual = 14716
+7 Infos, 13 Warnings, 0 Critical Warnings and 0 Errors encountered.
+synth_design completed successfully
+launch_runs synth_1 -jobs 9
+[Mon Dec  7 14:23:21 2026] Launched synth_1...
+Run output will be captured here: /home/sebastian/Documentos/especializacion_embebidos/CLP/CLP/axi_counter/vivado_counter_axi/contador_axi.runs/synth_1/runme.log
+close_design
+open_run synth_1 -name synth_1
+Design is defaulting to impl run constrset: constrs_1
+Design is defaulting to synth run part: xc7z010clg400-1
+INFO: [Netlist 29-17] Analyzing 21 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
+INFO: [Project 1-479] Netlist was created with Vivado 2018.3
+INFO: [Project 1-570] Preparing netlist for logic optimization
+INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 6948.738 ; gain = 0.000 ; free physical = 5754 ; free virtual = 14809
+INFO: [Project 1-111] Unisim Transformation Summary:
+No Unisim elements were transformed.
+
+WARNING: [IP_Flow 19-3899] Cannot get the environment domain name variable for the component vendor name. Setting the vendor name to 'user.org'.
+ipx::package_project -root_dir /home/sebastian/Documentos/especializacion_embebidos/CLP/CLP/axi_counter/ip_repo -vendor user.org -library user -taxonomy /UserIP -import_files -set_current false
+INFO: [IP_Flow 19-5107] Inferred bus interface 's_axi' of definition 'xilinx.com:interface:aximm:1.0' (from Xilinx Repository).
+INFO: [IP_Flow 19-5107] Inferred bus interface 's_axi_aresetn' of definition 'xilinx.com:signal:reset:1.0' (from Xilinx Repository).
+INFO: [IP_Flow 19-5107] Inferred bus interface 's_axi_aclk' of definition 'xilinx.com:signal:clock:1.0' (from Xilinx Repository).
+INFO: [IP_Flow 19-4728] Bus Interface 's_axi_aresetn': Added interface parameter 'POLARITY' with value 'ACTIVE_LOW'.
+INFO: [IP_Flow 19-4728] Bus Interface 's_axi_aclk': Added interface parameter 'ASSOCIATED_BUSIF' with value 's_axi'.
+INFO: [IP_Flow 19-4728] Bus Interface 's_axi_aclk': Added interface parameter 'ASSOCIATED_RESET' with value 's_axi_aresetn'.
+INFO: [IP_Flow 19-2181] Payment Required is not set for this core.
+INFO: [IP_Flow 19-2187] The Product Guide file is missing.
+ipx::unload_core /home/sebastian/Documentos/especializacion_embebidos/CLP/CLP/axi_counter/ip_repo/component.xml
+ipx::edit_ip_in_project -upgrade true -name tmp_edit_project -directory /home/sebastian/Documentos/especializacion_embebidos/CLP/CLP/axi_counter/ip_repo /home/sebastian/Documentos/especializacion_embebidos/CLP/CLP/axi_counter/ip_repo/component.xml
+INFO: [IP_Flow 19-234] Refreshing IP repositories
+INFO: [IP_Flow 19-1704] No user IP repositories specified
+INFO: [IP_Flow 19-2313] Loaded Vivado IP repository '/media/sebastian/vivadoUSB/Vivado/2018.3/data/ip'.
+INFO: [IP_Flow 19-795] Syncing license key meta-data
+current_project contador_axi
+ipx::unload_core /home/sebastian/Documentos/especializacion_embebidos/CLP/CLP/axi_counter/ip_repo/component.xml
+current_project tmp_edit_project
+close_project
+ipx::open_ipxact_file /home/sebastian/Documentos/especializacion_embebidos/CLP/CLP/axi_counter/ip_repo/component.xml
+WARNING: [IP_Flow 19-3899] Cannot get the environment domain name variable for the component vendor name. Setting the vendor name to 'user.org'.
+WARNING: [IP_Flow 19-5226] Project source file '/home/sebastian/Documentos/especializacion_embebidos/CLP/CLP/axi_counter/ip_repo/component.xml' ignored by IP packager.
+WARNING: [IP_Flow 19-4308] Project file '/home/sebastian/Documentos/especializacion_embebidos/CLP/CLP/axi_counter/rtl/counter_axi_lite.vhd' is not found in the component files. It will be added automatically when merging sources and repackaging. Please remove the file from the source project if this is not desired.
+WARNING: [IP_Flow 19-4308] Project file '/home/sebastian/Documentos/especializacion_embebidos/CLP/CLP/axi_counter/rtl/counter_axi_lite.vhd' is not found in the component files. It will be added automatically when merging sources and repackaging. Please remove the file from the source project if this is not desired.
+WARNING: [IP_Flow 19-3899] Cannot get the environment domain name variable for the component vendor name. Setting the vendor name to 'user.org'.
+set_property  ip_repo_paths  /home/sebastian/Documentos/especializacion_embebidos/CLP/CLP/axi_counter/ip_repo [current_project]
+update_ip_catalog
+INFO: [IP_Flow 19-234] Refreshing IP repositories
+INFO: [IP_Flow 19-1700] Loaded user IP repository '/home/sebastian/Documentos/especializacion_embebidos/CLP/CLP/axi_counter/ip_repo'.
+WARNING: [IP_Flow 19-3899] Cannot get the environment domain name variable for the component vendor name. Setting the vendor name to 'user.org'.
+WARNING: [IP_Flow 19-3899] Cannot get the environment domain name variable for the component vendor name. Setting the vendor name to 'user.org'.
+WARNING: [IP_Flow 19-3899] Cannot get the environment domain name variable for the component vendor name. Setting the vendor name to 'user.org'.
+ipx::unload_core /home/sebastian/Documentos/especializacion_embebidos/CLP/CLP/axi_counter/ip_repo/component.xml
+create_bd_design "system_bd"
+Wrote  : </home/sebastian/Documentos/especializacion_embebidos/CLP/CLP/axi_counter/vivado_counter_axi/contador_axi.srcs/sources_1/bd/system_bd/system_bd.bd> 
+update_compile_order -fileset sources_1
+startgroup
+create_bd_cell -type ip -vlnv xilinx.com:ip:processing_system7:5.5 processing_system7_0
+endgroup
+WARNING: [Boardtcl 53-1] No current board_part set.
+set_property board_part digilentinc.com:arty-z7-10:part0:1.1 [current_project]
+delete_bd_objs [get_bd_cells processing_system7_0]
+startgroup
+create_bd_cell -type ip -vlnv xilinx.com:ip:processing_system7:5.5 processing_system7_0
+endgroup
+set_property board_part digilentinc.com:arty-z7-10:part0:1.1 [current_project]
+apply_bd_automation -rule xilinx.com:bd_rule:processing_system7 -config {make_external "FIXED_IO, DDR" apply_board_preset "1" Master "Disable" Slave "Disable" }  [get_bd_cells processing_system7_0]
+startgroup
+create_bd_cell -type ip -vlnv user.org:user:counter_axi_lite:1.0 counter_axi_lite_0
+endgroup
+apply_bd_automation -rule xilinx.com:bd_rule:axi4 -config { Clk_master {Auto} Clk_slave {Auto} Clk_xbar {Auto} Master {/processing_system7_0/M_AXI_GP0} Slave {/counter_axi_lite_0/s_axi} intc_ip {New AXI Interconnect} master_apm {0}}  [get_bd_intf_pins counter_axi_lite_0/s_axi]
+INFO: [Ipptcl 7-1463] No Compatible Board Interface found. Board Tab not created in customize GUI
+</counter_axi_lite_0/s_axi/reg0> is being mapped into </processing_system7_0/Data> at <0x43C00000 [ 64K ]>
+regenerate_bd_layout
+validate_bd_design
+WARNING: [BD 41-702] Propagation TCL tries to overwrite USER strength parameter PCW_M_AXI_GP0_FREQMHZ(10) on '/processing_system7_0' with propagated value(100). Command ignored
+WARNING: [BD 41-927] Following properties on pin /counter_axi_lite_0/s_axi_aclk have been updated from connected ip. They may not be synchronized with cell properties. You can set property on pin directly to confirm the value and resolve the warning.
+	CLK_DOMAIN=system_bd_processing_system7_0_1_FCLK_CLK0 
+startgroup
+create_bd_cell -type ip -vlnv xilinx.com:ip:ila:6.2 ila_0
+INFO: [xilinx.com:ip:ila:6.2-6] /ila_0: Xilinx recommends using the System ILA IP in IP Integrator. The System ILA IP is functionally equivalent to an ILA and offers additional benefits in debugging interfaces both within IP Integrator and the Hardware Manager. Consult the Programming and Debug User Guide UG908 for further details.
+endgroup
+WARNING: [IP_Flow 19-4067] Ignoring invalid widget type specified checkbox.Providing a default widget
+set_property -dict [list CONFIG.C_PROBE0_WIDTH {8} CONFIG.C_NUM_OF_PROBES {4} CONFIG.C_ENABLE_ILA_AXI_MON {false} CONFIG.C_MONITOR_TYPE {Native}] [get_bd_cells ila_0]
+set_property location {3.5 1320 -43} [get_bd_cells ila_0]
+connect_bd_net [get_bd_pins counter_axi_lite_0/debug_enable] [get_bd_pins ila_0/probe1]
+connect_bd_net [get_bd_pins counter_axi_lite_0/debug_up] [get_bd_pins ila_0/probe2]
+connect_bd_net [get_bd_pins counter_axi_lite_0/debug_tick] [get_bd_pins ila_0/probe3]
+connect_bd_net [get_bd_pins counter_axi_lite_0/debug_enable] [get_bd_pins ila_0/probe0]
+undo
+INFO: [Common 17-17] undo 'connect_bd_net [get_bd_pins counter_axi_lite_0/debug_enable] [get_bd_pins ila_0/probe0]'
+connect_bd_net [get_bd_pins counter_axi_lite_0/debug_count] [get_bd_pins ila_0/probe0]
+apply_bd_automation -rule xilinx.com:bd_rule:clkrst -config {Clk "/processing_system7_0/FCLK_CLK0 (100 MHz)" }  [get_bd_pins ila_0/clk]
+regenerate_bd_layout
+validate_bd_design
+WARNING: [BD 41-702] Propagation TCL tries to overwrite USER strength parameter PCW_M_AXI_GP0_FREQMHZ(10) on '/processing_system7_0' with propagated value(100). Command ignored
+WARNING: [BD 41-927] Following properties on pin /counter_axi_lite_0/s_axi_aclk have been updated from connected ip. They may not be synchronized with cell properties. You can set property on pin directly to confirm the value and resolve the warning.
+	CLK_DOMAIN=system_bd_processing_system7_0_1_FCLK_CLK0 
+generate_target all [get_files  /home/sebastian/Documentos/especializacion_embebidos/CLP/CLP/axi_counter/vivado_counter_axi/contador_axi.srcs/sources_1/bd/system_bd/system_bd.bd]
+INFO: [BD 41-1662] The design 'system_bd.bd' is already validated. Therefore parameter propagation will not be re-run.
+Wrote  : </home/sebastian/Documentos/especializacion_embebidos/CLP/CLP/axi_counter/vivado_counter_axi/contador_axi.srcs/sources_1/bd/system_bd/system_bd.bd> 
+Wrote  : </home/sebastian/Documentos/especializacion_embebidos/CLP/CLP/axi_counter/vivado_counter_axi/contador_axi.srcs/sources_1/bd/system_bd/ui/bd_c6d0cb12.ui> 
+VHDL Output written to : /home/sebastian/Documentos/especializacion_embebidos/CLP/CLP/axi_counter/vivado_counter_axi/contador_axi.srcs/sources_1/bd/system_bd/synth/system_bd.vhd
+VHDL Output written to : /home/sebastian/Documentos/especializacion_embebidos/CLP/CLP/axi_counter/vivado_counter_axi/contador_axi.srcs/sources_1/bd/system_bd/sim/system_bd.vhd
+VHDL Output written to : /home/sebastian/Documentos/especializacion_embebidos/CLP/CLP/axi_counter/vivado_counter_axi/contador_axi.srcs/sources_1/bd/system_bd/hdl/system_bd_wrapper.vhd
+INFO: [BD 41-1029] Generation completed for the IP Integrator block processing_system7_0 .
+INFO: [BD 41-1029] Generation completed for the IP Integrator block counter_axi_lite_0 .
+WARNING: [IP_Flow 19-4994] Overwriting existing constraint file '/home/sebastian/Documentos/especializacion_embebidos/CLP/CLP/axi_counter/vivado_counter_axi/contador_axi.srcs/sources_1/bd/system_bd/ip/system_bd_auto_pc_0/system_bd_auto_pc_0_ooc.xdc'
+INFO: [BD 41-1029] Generation completed for the IP Integrator block ps7_0_axi_periph/s00_couplers/auto_pc .
+INFO: [BD 41-1029] Generation completed for the IP Integrator block rst_ps7_0_100M .
+WARNING: [IP_Flow 19-4994] Overwriting existing constraint file '/home/sebastian/Documentos/especializacion_embebidos/CLP/CLP/axi_counter/vivado_counter_axi/contador_axi.srcs/sources_1/bd/system_bd/ip/system_bd_ila_0_0/system_bd_ila_0_0_ooc.xdc'
+INFO: [BD 41-1029] Generation completed for the IP Integrator block ila_0 .
+Exporting to file /home/sebastian/Documentos/especializacion_embebidos/CLP/CLP/axi_counter/vivado_counter_axi/contador_axi.srcs/sources_1/bd/system_bd/hw_handoff/system_bd.hwh
+Generated Block Design Tcl file /home/sebastian/Documentos/especializacion_embebidos/CLP/CLP/axi_counter/vivado_counter_axi/contador_axi.srcs/sources_1/bd/system_bd/hw_handoff/system_bd_bd.tcl
+Generated Hardware Definition File /home/sebastian/Documentos/especializacion_embebidos/CLP/CLP/axi_counter/vivado_counter_axi/contador_axi.srcs/sources_1/bd/system_bd/synth/system_bd.hwdef
+generate_target: Time (s): cpu = 00:00:08 ; elapsed = 00:00:07 . Memory (MB): peak = 7810.438 ; gain = 58.109 ; free physical = 4513 ; free virtual = 13890
+catch { config_ip_cache -export [get_ips -all system_bd_processing_system7_0_1] }
+catch { config_ip_cache -export [get_ips -all system_bd_counter_axi_lite_0_0] }
+catch { config_ip_cache -export [get_ips -all system_bd_auto_pc_0] }
+catch { config_ip_cache -export [get_ips -all system_bd_rst_ps7_0_100M_0] }
+catch { config_ip_cache -export [get_ips -all system_bd_ila_0_0] }
+export_ip_user_files -of_objects [get_files /home/sebastian/Documentos/especializacion_embebidos/CLP/CLP/axi_counter/vivado_counter_axi/contador_axi.srcs/sources_1/bd/system_bd/system_bd.bd] -no_script -sync -force -quiet
+create_ip_run [get_files -of_objects [get_fileset sources_1] /home/sebastian/Documentos/especializacion_embebidos/CLP/CLP/axi_counter/vivado_counter_axi/contador_axi.srcs/sources_1/bd/system_bd/system_bd.bd]
+launch_runs -jobs 9 {system_bd_processing_system7_0_1_synth_1 system_bd_counter_axi_lite_0_0_synth_1 system_bd_auto_pc_0_synth_1 system_bd_rst_ps7_0_100M_0_synth_1 system_bd_ila_0_0_synth_1}
+[Mon Dec  7 15:22:10 2026] Launched system_bd_processing_system7_0_1_synth_1, system_bd_counter_axi_lite_0_0_synth_1, system_bd_auto_pc_0_synth_1, system_bd_rst_ps7_0_100M_0_synth_1, system_bd_ila_0_0_synth_1...
+Run output will be captured here:
+system_bd_processing_system7_0_1_synth_1: /home/sebastian/Documentos/especializacion_embebidos/CLP/CLP/axi_counter/vivado_counter_axi/contador_axi.runs/system_bd_processing_system7_0_1_synth_1/runme.log
+system_bd_counter_axi_lite_0_0_synth_1: /home/sebastian/Documentos/especializacion_embebidos/CLP/CLP/axi_counter/vivado_counter_axi/contador_axi.runs/system_bd_counter_axi_lite_0_0_synth_1/runme.log
+system_bd_auto_pc_0_synth_1: /home/sebastian/Documentos/especializacion_embebidos/CLP/CLP/axi_counter/vivado_counter_axi/contador_axi.runs/system_bd_auto_pc_0_synth_1/runme.log
+system_bd_rst_ps7_0_100M_0_synth_1: /home/sebastian/Documentos/especializacion_embebidos/CLP/CLP/axi_counter/vivado_counter_axi/contador_axi.runs/system_bd_rst_ps7_0_100M_0_synth_1/runme.log
+system_bd_ila_0_0_synth_1: /home/sebastian/Documentos/especializacion_embebidos/CLP/CLP/axi_counter/vivado_counter_axi/contador_axi.runs/system_bd_ila_0_0_synth_1/runme.log
+export_simulation -of_objects [get_files /home/sebastian/Documentos/especializacion_embebidos/CLP/CLP/axi_counter/vivado_counter_axi/contador_axi.srcs/sources_1/bd/system_bd/system_bd.bd] -directory /home/sebastian/Documentos/especializacion_embebidos/CLP/CLP/axi_counter/vivado_counter_axi/contador_axi.ip_user_files/sim_scripts -ip_user_files_dir /home/sebastian/Documentos/especializacion_embebidos/CLP/CLP/axi_counter/vivado_counter_axi/contador_axi.ip_user_files -ipstatic_source_dir /home/sebastian/Documentos/especializacion_embebidos/CLP/CLP/axi_counter/vivado_counter_axi/contador_axi.ip_user_files/ipstatic -lib_map_path [list {modelsim=/home/sebastian/Documentos/especializacion_embebidos/CLP/CLP/axi_counter/vivado_counter_axi/contador_axi.cache/compile_simlib/modelsim} {questa=/home/sebastian/Documentos/especializacion_embebidos/CLP/CLP/axi_counter/vivado_counter_axi/contador_axi.cache/compile_simlib/questa} {ies=/home/sebastian/Documentos/especializacion_embebidos/CLP/CLP/axi_counter/vivado_counter_axi/contador_axi.cache/compile_simlib/ies} {xcelium=/home/sebastian/Documentos/especializacion_embebidos/CLP/CLP/axi_counter/vivado_counter_axi/contador_axi.cache/compile_simlib/xcelium} {vcs=/home/sebastian/Documentos/especializacion_embebidos/CLP/CLP/axi_counter/vivado_counter_axi/contador_axi.cache/compile_simlib/vcs} {riviera=/home/sebastian/Documentos/especializacion_embebidos/CLP/CLP/axi_counter/vivado_counter_axi/contador_axi.cache/compile_simlib/riviera}] -use_ip_compiled_libs -force -quiet
+make_wrapper -files [get_files /home/sebastian/Documentos/especializacion_embebidos/CLP/CLP/axi_counter/vivado_counter_axi/contador_axi.srcs/sources_1/bd/system_bd/system_bd.bd] -top
+add_files -norecurse /home/sebastian/Documentos/especializacion_embebidos/CLP/CLP/axi_counter/vivado_counter_axi/contador_axi.srcs/sources_1/bd/system_bd/hdl/system_bd_wrapper.vhd
+update_compile_order -fileset sources_1
+set_property top system_bd_wrapper [current_fileset]
+update_compile_order -fileset sources_1
+reset_run synth_1
+launch_runs synth_1 -jobs 9
+[Mon Dec  7 15:46:58 2026] Launched synth_1...
+Run output will be captured here: /home/sebastian/Documentos/especializacion_embebidos/CLP/CLP/axi_counter/vivado_counter_axi/contador_axi.runs/synth_1/runme.log
+launch_runs impl_1 -jobs 9
+WARNING: [Project 1-478] Design 'synth_1' is stale and will not be used when launching 'impl_1'
+[Mon Dec  7 15:57:10 2026] Launched impl_1...
+Run output will be captured here: /home/sebastian/Documentos/especializacion_embebidos/CLP/CLP/axi_counter/vivado_counter_axi/contador_axi.runs/impl_1/runme.log
+open_run impl_1
+INFO: [Netlist 29-17] Analyzing 118 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
+INFO: [Project 1-479] Netlist was created with Vivado 2018.3
+INFO: [Project 1-570] Preparing netlist for logic optimization
+INFO: [Timing 38-478] Restoring timing data from binary archive.
+INFO: [Timing 38-479] Binary timing data restore complete.
+INFO: [Project 1-856] Restoring constraints from binary archive.
+INFO: [Project 1-853] Binary constraint restore complete.
+Reading XDEF placement.
+Reading placer database...
+Reading XDEF routing.
+Read XDEF File: Time (s): cpu = 00:00:00.27 ; elapsed = 00:00:00.18 . Memory (MB): peak = 8114.645 ; gain = 13.000 ; free physical = 2977 ; free virtual = 12535
+Restored from archive | CPU: 0.290000 secs | Memory: 10.950378 MB |
+Finished XDEF File Restore: Time (s): cpu = 00:00:00.27 ; elapsed = 00:00:00.18 . Memory (MB): peak = 8114.645 ; gain = 13.000 ; free physical = 2977 ; free virtual = 12535
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 8114.645 ; gain = 0.000 ; free physical = 2977 ; free virtual = 12535
+INFO: [Project 1-111] Unisim Transformation Summary:
+  A total of 50 instances were transformed.
+  CFGLUT5 => CFGLUT5 (SRLC32E, SRL16E): 44 instances
+  RAM32M => RAM32M (RAMD32, RAMD32, RAMD32, RAMD32, RAMD32, RAMD32, RAMS32, RAMS32): 6 instances
+
+WARNING: [Designutils 20-3303] unexpected site type 'IOPAD' in HDPYFinalizeIO
+WARNING: [Designutils 20-3303] unexpected site type 'IOPAD' in HDPYFinalizeIO
+WARNING: [Designutils 20-3303] unexpected site type 'IOPAD' in HDPYFinalizeIO
+WARNING: [Designutils 20-3303] unexpected site type 'IOPAD' in HDPYFinalizeIO
+WARNING: [Designutils 20-3303] unexpected site type 'IOPAD' in HDPYFinalizeIO
+WARNING: [Designutils 20-3303] unexpected site type 'IOPAD' in HDPYFinalizeIO
+WARNING: [Designutils 20-3303] unexpected site type 'IOPAD' in HDPYFinalizeIO
+WARNING: [Designutils 20-3303] unexpected site type 'IOPAD' in HDPYFinalizeIO
+WARNING: [Designutils 20-3303] unexpected site type 'IOPAD' in HDPYFinalizeIO
+WARNING: [Designutils 20-3303] unexpected site type 'IOPAD' in HDPYFinalizeIO
+WARNING: [Designutils 20-3303] unexpected site type 'IOPAD' in HDPYFinalizeIO
+WARNING: [Designutils 20-3303] unexpected site type 'IOPAD' in HDPYFinalizeIO
+WARNING: [Designutils 20-3303] unexpected site type 'IOPAD' in HDPYFinalizeIO
+WARNING: [Designutils 20-3303] unexpected site type 'IOPAD' in HDPYFinalizeIO
+WARNING: [Designutils 20-3303] unexpected site type 'IOPAD' in HDPYFinalizeIO
+WARNING: [Designutils 20-3303] unexpected site type 'IOPAD' in HDPYFinalizeIO
+WARNING: [Designutils 20-3303] unexpected site type 'IOPAD' in HDPYFinalizeIO
+WARNING: [Designutils 20-3303] unexpected site type 'IOPAD' in HDPYFinalizeIO
+WARNING: [Designutils 20-3303] unexpected site type 'IOPAD' in HDPYFinalizeIO
+WARNING: [Designutils 20-3303] unexpected site type 'IOPAD' in HDPYFinalizeIO
+WARNING: [Designutils 20-3303] unexpected site type 'IOPAD' in HDPYFinalizeIO
+WARNING: [Designutils 20-3303] unexpected site type 'IOPAD' in HDPYFinalizeIO
+WARNING: [Designutils 20-3303] unexpected site type 'IOPAD' in HDPYFinalizeIO
+WARNING: [Designutils 20-3303] unexpected site type 'IOPAD' in HDPYFinalizeIO
+WARNING: [Designutils 20-3303] unexpected site type 'IOPAD' in HDPYFinalizeIO
+WARNING: [Designutils 20-3303] unexpected site type 'IOPAD' in HDPYFinalizeIO
+WARNING: [Designutils 20-3303] unexpected site type 'IOPAD' in HDPYFinalizeIO
+WARNING: [Designutils 20-3303] unexpected site type 'IOPAD' in HDPYFinalizeIO
+WARNING: [Designutils 20-3303] unexpected site type 'IOPAD' in HDPYFinalizeIO
+WARNING: [Designutils 20-3303] unexpected site type 'IOPAD' in HDPYFinalizeIO
+WARNING: [Designutils 20-3303] unexpected site type 'IOPAD' in HDPYFinalizeIO
+WARNING: [Designutils 20-3303] unexpected site type 'IOPAD' in HDPYFinalizeIO
+WARNING: [Designutils 20-3303] unexpected site type 'IOPAD' in HDPYFinalizeIO
+WARNING: [Designutils 20-3303] unexpected site type 'IOPAD' in HDPYFinalizeIO
+WARNING: [Designutils 20-3303] unexpected site type 'IOPAD' in HDPYFinalizeIO
+WARNING: [Designutils 20-3303] unexpected site type 'IOPAD' in HDPYFinalizeIO
+WARNING: [Designutils 20-3303] unexpected site type 'IOPAD' in HDPYFinalizeIO
+WARNING: [Designutils 20-3303] unexpected site type 'IOPAD' in HDPYFinalizeIO
+WARNING: [Designutils 20-3303] unexpected site type 'IOPAD' in HDPYFinalizeIO
+WARNING: [Designutils 20-3303] unexpected site type 'IOPAD' in HDPYFinalizeIO
+WARNING: [Designutils 20-3303] unexpected site type 'IOPAD' in HDPYFinalizeIO
+WARNING: [Designutils 20-3303] unexpected site type 'IOPAD' in HDPYFinalizeIO
+WARNING: [Designutils 20-3303] unexpected site type 'IOPAD' in HDPYFinalizeIO
+WARNING: [Designutils 20-3303] unexpected site type 'IOPAD' in HDPYFinalizeIO
+WARNING: [Designutils 20-3303] unexpected site type 'IOPAD' in HDPYFinalizeIO
+WARNING: [Designutils 20-3303] unexpected site type 'IOPAD' in HDPYFinalizeIO
+WARNING: [Designutils 20-3303] unexpected site type 'IOPAD' in HDPYFinalizeIO
+WARNING: [Designutils 20-3303] unexpected site type 'IOPAD' in HDPYFinalizeIO
+WARNING: [Designutils 20-3303] unexpected site type 'IOPAD' in HDPYFinalizeIO
+WARNING: [Designutils 20-3303] unexpected site type 'IOPAD' in HDPYFinalizeIO
+WARNING: [Designutils 20-3303] unexpected site type 'IOPAD' in HDPYFinalizeIO
+WARNING: [Designutils 20-3303] unexpected site type 'IOPAD' in HDPYFinalizeIO
+WARNING: [Designutils 20-3303] unexpected site type 'IOPAD' in HDPYFinalizeIO
+WARNING: [Designutils 20-3303] unexpected site type 'IOPAD' in HDPYFinalizeIO
+WARNING: [Designutils 20-3303] unexpected site type 'IOPAD' in HDPYFinalizeIO
+WARNING: [Designutils 20-3303] unexpected site type 'IOPAD' in HDPYFinalizeIO
+WARNING: [Designutils 20-3303] unexpected site type 'IOPAD' in HDPYFinalizeIO
+WARNING: [Designutils 20-3303] unexpected site type 'IOPAD' in HDPYFinalizeIO
+WARNING: [Designutils 20-3303] unexpected site type 'IOPAD' in HDPYFinalizeIO
+WARNING: [Designutils 20-3303] unexpected site type 'IOPAD' in HDPYFinalizeIO
+WARNING: [Designutils 20-3303] unexpected site type 'IOPAD' in HDPYFinalizeIO
+WARNING: [Designutils 20-3303] unexpected site type 'IOPAD' in HDPYFinalizeIO
+WARNING: [Designutils 20-3303] unexpected site type 'IOPAD' in HDPYFinalizeIO
+WARNING: [Designutils 20-3303] unexpected site type 'IOPAD' in HDPYFinalizeIO
+WARNING: [Designutils 20-3303] unexpected site type 'IOPAD' in HDPYFinalizeIO
+WARNING: [Designutils 20-3303] unexpected site type 'IOPAD' in HDPYFinalizeIO
+WARNING: [Designutils 20-3303] unexpected site type 'IOPAD' in HDPYFinalizeIO
+WARNING: [Designutils 20-3303] unexpected site type 'IOPAD' in HDPYFinalizeIO
+WARNING: [Designutils 20-3303] unexpected site type 'IOPAD' in HDPYFinalizeIO
+WARNING: [Designutils 20-3303] unexpected site type 'IOPAD' in HDPYFinalizeIO
+WARNING: [Designutils 20-3303] unexpected site type 'IOPAD' in HDPYFinalizeIO
+WARNING: [Designutils 20-3303] unexpected site type 'IOPAD' in HDPYFinalizeIO
+WARNING: [Designutils 20-3303] unexpected site type 'IOPAD' in HDPYFinalizeIO
+WARNING: [Designutils 20-3303] unexpected site type 'IOPAD' in HDPYFinalizeIO
+WARNING: [Designutils 20-3303] unexpected site type 'IOPAD' in HDPYFinalizeIO
+WARNING: [Designutils 20-3303] unexpected site type 'IOPAD' in HDPYFinalizeIO
+WARNING: [Designutils 20-3303] unexpected site type 'IOPAD' in HDPYFinalizeIO
+WARNING: [Designutils 20-3303] unexpected site type 'IOPAD' in HDPYFinalizeIO
+WARNING: [Designutils 20-3303] unexpected site type 'IOPAD' in HDPYFinalizeIO
+WARNING: [Designutils 20-3303] unexpected site type 'IOPAD' in HDPYFinalizeIO
+WARNING: [Designutils 20-3303] unexpected site type 'IOPAD' in HDPYFinalizeIO
+WARNING: [Designutils 20-3303] unexpected site type 'IOPAD' in HDPYFinalizeIO
+WARNING: [Designutils 20-3303] unexpected site type 'IOPAD' in HDPYFinalizeIO
+WARNING: [Designutils 20-3303] unexpected site type 'IOPAD' in HDPYFinalizeIO
+WARNING: [Designutils 20-3303] unexpected site type 'IOPAD' in HDPYFinalizeIO
+WARNING: [Designutils 20-3303] unexpected site type 'IOPAD' in HDPYFinalizeIO
+WARNING: [Designutils 20-3303] unexpected site type 'IOPAD' in HDPYFinalizeIO
+WARNING: [Designutils 20-3303] unexpected site type 'IOPAD' in HDPYFinalizeIO
+WARNING: [Designutils 20-3303] unexpected site type 'IOPAD' in HDPYFinalizeIO
+WARNING: [Designutils 20-3303] unexpected site type 'IOPAD' in HDPYFinalizeIO
+WARNING: [Designutils 20-3303] unexpected site type 'IOPAD' in HDPYFinalizeIO
+WARNING: [Designutils 20-3303] unexpected site type 'IOPAD' in HDPYFinalizeIO
+WARNING: [Designutils 20-3303] unexpected site type 'IOPAD' in HDPYFinalizeIO
+WARNING: [Designutils 20-3303] unexpected site type 'IOPAD' in HDPYFinalizeIO
+WARNING: [Designutils 20-3303] unexpected site type 'IOPAD' in HDPYFinalizeIO
+WARNING: [Designutils 20-3303] unexpected site type 'IOPAD' in HDPYFinalizeIO
+WARNING: [Designutils 20-3303] unexpected site type 'IOPAD' in HDPYFinalizeIO
+WARNING: [Designutils 20-3303] unexpected site type 'IOPAD' in HDPYFinalizeIO
+WARNING: [Designutils 20-3303] unexpected site type 'IOPAD' in HDPYFinalizeIO
+WARNING: [Designutils 20-3303] unexpected site type 'IOPAD' in HDPYFinalizeIO
+INFO: [Common 17-14] Message 'Designutils 20-3303' appears 100 times and further instances of the messages will be disabled. Use the Tcl command set_msg_config to change the current settings.
+WARNING: [Timing 38-436] There are set_bus_skew constraint(s) in this design. Please run report_bus_skew to ensure that bus skew requirements are met.
+launch_runs impl_1 -to_step write_bitstream -jobs 9
+[Mon Dec  7 16:01:05 2026] Launched impl_1...
+Run output will be captured here: /home/sebastian/Documentos/especializacion_embebidos/CLP/CLP/axi_counter/vivado_counter_axi/contador_axi.runs/impl_1/runme.log
+file mkdir /home/sebastian/Documentos/especializacion_embebidos/CLP/CLP/axi_counter/vivado_counter_axi/contador_axi.sdk
+file copy -force /home/sebastian/Documentos/especializacion_embebidos/CLP/CLP/axi_counter/vivado_counter_axi/contador_axi.runs/impl_1/system_bd_wrapper.sysdef /home/sebastian/Documentos/especializacion_embebidos/CLP/CLP/axi_counter/vivado_counter_axi/contador_axi.sdk/system_bd_wrapper.hdf
+
+launch_sdk -workspace /home/sebastian/Documentos/especializacion_embebidos/CLP/CLP/axi_counter/vivado_counter_axi/contador_axi.sdk -hwspec /home/sebastian/Documentos/especializacion_embebidos/CLP/CLP/axi_counter/vivado_counter_axi/contador_axi.sdk/system_bd_wrapper.hdf
+INFO: [Vivado 12-393] Launching SDK...
+INFO: [Vivado 12-417] Running xsdk -workspace /home/sebastian/Documentos/especializacion_embebidos/CLP/CLP/axi_counter/vivado_counter_axi/contador_axi.sdk -hwspec /home/sebastian/Documentos/especializacion_embebidos/CLP/CLP/axi_counter/vivado_counter_axi/contador_axi.sdk/system_bd_wrapper.hdf
+INFO: [Vivado 12-3157] SDK launch initiated. Please check console for any further messages.

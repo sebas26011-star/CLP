@@ -1,0 +1,7 @@
+verilog work --include "../../../../contador_axi.srcs/sources_1/bd/system_bd/ipshared/ec67/hdl" --include "../../../../contador_axi.srcs/sources_1/bd/system_bd/ipshared/70cf/hdl" --include "../../../../contador_axi.srcs/sources_1/bd/system_bd/ip/system_bd_processing_system7_0_1" --include "../../../../contador_axi.srcs/sources_1/bd/system_bd/ipshared/1b7e/hdl/verilog" --include "../../../../contador_axi.srcs/sources_1/bd/system_bd/ipshared/122e/hdl/verilog" --include "../../../../contador_axi.srcs/sources_1/bd/system_bd/ipshared/7d3c/hdl/verilog" --include "../../../../contador_axi.srcs/sources_1/bd/system_bd/ipshared/c45e/hdl/verilog" \
+"../../../bd/system_bd/ip/system_bd_processing_system7_0_1/sim/system_bd_processing_system7_0_1.v" \
+"../../../bd/system_bd/ip/system_bd_auto_pc_0/sim/system_bd_auto_pc_0.v" \
+
+verilog work "glbl.v"
+
+nosort

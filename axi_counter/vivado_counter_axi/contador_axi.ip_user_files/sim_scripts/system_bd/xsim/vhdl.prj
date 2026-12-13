@@ -1,0 +1,8 @@
+vhdl work  \
+"../../../bd/system_bd/ipshared/902e/src/work/counter_axi_lite.vhd" \
+"../../../bd/system_bd/ip/system_bd_counter_axi_lite_0_0/sim/system_bd_counter_axi_lite_0_0.vhd" \
+"../../../bd/system_bd/ip/system_bd_rst_ps7_0_100M_0/sim/system_bd_rst_ps7_0_100M_0.vhd" \
+"../../../bd/system_bd/ip/system_bd_ila_0_0/sim/system_bd_ila_0_0.vhd" \
+"../../../bd/system_bd/sim/system_bd.vhd" \
+
+nosort

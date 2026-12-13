@@ -1,0 +1,21 @@
+#-----------------------------------------------------------
+# Vivado v2018.3 (64-bit)
+# SW Build 2405991 on Thu Dec  6 23:36:41 MST 2018
+# IP Build 2404404 on Fri Dec  7 01:43:56 MST 2018
+# Start of session at: Mon Dec  7 14:14:36 2026
+# Process ID: 13686
+# Current directory: /home/sebastian/Documentos/especializacion_embebidos/CLP/CLP
+# Command line: vivado /home/sebastian/Documentos/especializacion_embebidos/CLP/CLP/axi_counter/vivado_counter_axi/contador_axi.xpr
+# Log file: /home/sebastian/Documentos/especializacion_embebidos/CLP/CLP/vivado.log
+# Journal file: /home/sebastian/Documentos/especializacion_embebidos/CLP/CLP/vivado.jou
+#-----------------------------------------------------------
+start_gui
+open_project /home/sebastian/Documentos/especializacion_embebidos/CLP/CLP/axi_counter/vivado_counter_axi/contador_axi.xpr
+Scanning sources...
+Finished scanning sources
+INFO: [IP_Flow 19-234] Refreshing IP repositories
+INFO: [IP_Flow 19-1704] No user IP repositories specified
+INFO: [IP_Flow 19-2313] Loaded Vivado IP repository '/media/sebastian/vivadoUSB/Vivado/2018.3/data/ip'.
+update_compile_order -fileset sources_1
+exit
+INFO: [Common 17-206] Exiting Vivado at Mon Dec  7 14:17:39 2026...

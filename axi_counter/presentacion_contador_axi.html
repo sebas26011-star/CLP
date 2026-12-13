@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Del contador UART al periférico AXI4-Lite</title>
+<style>
+  :root{--bg:#07111f;--panel:#101f32;--panel2:#13273d;--ink:#f3f7fb;--muted:#a9bbce;--cyan:#64d8ed;--lime:#a9e66e;--amber:#ffc66d;--red:#ff8b8b;--line:#29425c;--shadow:0 22px 70px #0007}
+  *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+  body{overflow:hidden}.deck{height:100%;display:flex;align-items:center;justify-content:center;padding:3.5vh 4vw 7vh;background:radial-gradient(ellipse at 84% 12%,#143049 0,transparent 36%),radial-gradient(ellipse at 5% 92%,#102b3c 0,transparent 34%),var(--bg)}
+  .slide{display:none;width:min(1180px,94vw);height:min(690px,86vh);padding:clamp(28px,5vw,68px);border:1px solid #31516d;border-radius:24px;background:linear-gradient(145deg,#102137f5,#091625f7);box-shadow:var(--shadow);position:relative;overflow:auto}
+  .slide.active{display:flex;flex-direction:column;animation:appear .28s ease-out}@keyframes appear{from{opacity:.25;transform:translateY(7px)}to{opacity:1;transform:none}}
+  .eyebrow{color:var(--cyan);font-size:.78rem;letter-spacing:.17em;text-transform:uppercase;font-weight:800}.topline{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:1.5rem}.time{font-size:.78rem;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:.4rem .75rem;white-space:nowrap}
+  h1,h2,h3,p{margin-top:0}h1{font-size:clamp(2.7rem,6.5vw,5.4rem);line-height:.99;letter-spacing:-.055em;margin-bottom:1.25rem;max-width:950px}h2{font-size:clamp(2rem,4.4vw,3.7rem);line-height:1.03;letter-spacing:-.04em;margin-bottom:1.2rem}h3{font-size:1.15rem;margin-bottom:.5rem}p,li{font-size:clamp(1rem,1.55vw,1.27rem);line-height:1.52;color:#d6e1ec}strong{color:#fff}.sub{font-size:clamp(1.12rem,2vw,1.55rem);color:var(--muted);max-width:790px}.accent{color:var(--cyan)}.green{color:var(--lime)}.amber{color:var(--amber)}.red{color:var(--red)}
+  .grid{display:grid;gap:16px}.two{grid-template-columns:repeat(2,minmax(0,1fr))}.three{grid-template-columns:repeat(3,minmax(0,1fr))}.card{background:linear-gradient(155deg,#152a40,#0d1b2b);border:1px solid var(--line);border-radius:16px;padding:19px 21px}.card p:last-child,.card ul:last-child{margin-bottom:0}.card ul{padding-left:1.2rem;margin:.6rem 0}.card li{font-size:1rem;margin:.32rem 0;color:#c7d6e4}.label{font-size:.78rem;text-transform:uppercase;letter-spacing:.11em;color:var(--cyan);font-weight:800;margin-bottom:.6rem}.big{font-size:clamp(2.2rem,4.2vw,3.6rem);font-weight:800;letter-spacing:-.04em}.muted{color:var(--muted)}.pill{display:inline-block;border:1px solid #3c5a74;background:#10283b;color:#dceaf5;border-radius:999px;padding:.35rem .7rem;font-size:.86rem;margin:.2rem .2rem .2rem 0}.callout{border-left:4px solid var(--amber);background:#382d1c66;padding:14px 18px;border-radius:0 12px 12px 0;color:#ffe3b3;font-size:1.02rem;line-height:1.5}.ok{border-color:var(--lime);background:#1e321e66;color:#d9f8bd}
+  table{border-collapse:collapse;width:100%;font-size:clamp(.84rem,1.2vw,1rem)}th{text-align:left;color:var(--cyan);font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;padding:10px 12px;border-bottom:1px solid #4b6680}td{padding:10px 12px;border-bottom:1px solid #233d55;color:#dce7f0;vertical-align:top}td:first-child{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--lime);white-space:nowrap}tr:last-child td{border-bottom:0}
+  .flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:center;gap:13px;margin:1.25rem 0}.block{padding:20px 14px;text-align:center;border:1px solid #3a5c78;background:#12273d;border-radius:14px;font-weight:750}.block small{display:block;font-weight:450;color:var(--muted);margin-top:7px;line-height:1.3}.arrow{font-size:1.8rem;color:var(--cyan)}svg{max-width:100%;height:auto}.diagram{border:1px solid var(--line);border-radius:16px;background:#091725;padding:12px}.svgtext{font:600 16px system-ui;fill:#edf6ff}.svgsmall{font:13px system-ui;fill:#b6c9db}.svgbox{fill:#12283d;stroke:#4e718e;stroke-width:2}.svgaccent{stroke:#64d8ed;stroke-width:3;fill:none}.svgdata{stroke:#a9e66e;stroke-width:3;fill:none}.svgreset{stroke:#ffc66d;stroke-width:2.5;stroke-dasharray:7 6;fill:none}
+  .split{display:grid;grid-template-columns:1.05fr .95fr;gap:22px;align-items:center;flex:1}.foot{margin-top:auto;padding-top:20px;color:#8298ad;font-size:.78rem;display:flex;justify-content:space-between;gap:1rem}.quote{font-size:clamp(1.4rem,3vw,2.3rem);line-height:1.3;color:#e8f5ff;border-left:3px solid var(--cyan);padding-left:20px;max-width:850px}.controls{position:fixed;left:0;right:0;bottom:0;height:58px;padding:0 4vw;display:flex;align-items:center;gap:12px;background:#050c16eF;border-top:1px solid #233c54}.controls button{border:1px solid #49637b;color:var(--ink);background:#12243a;border-radius:9px;padding:8px 13px;font-size:1rem;cursor:pointer}.controls button:hover{border-color:var(--cyan);color:var(--cyan)}.counter{font-variant-numeric:tabular-nums;color:#c1d0df;min-width:64px}.bar{height:4px;background:#20364b;flex:1;border-radius:10px;overflow:hidden}.bar span{height:100%;display:block;width:10%;background:linear-gradient(90deg,var(--cyan),var(--lime));transition:width .2s}.hint{color:#8298ad;font-size:.8rem}.note{font-size:.9rem;color:var(--muted)}
+  @media(max-width:760px){.deck{padding:2vh 2vw 9vh}.slide{width:96vw;height:90vh;padding:25px 22px;border-radius:16px}.two,.three,.split{grid-template-columns:1fr}.flow{grid-template-columns:1fr}.arrow{transform:rotate(90deg);text-align:center}.diagram{max-height:40vh;overflow:auto}.foot{padding-top:12px}.controls{padding:0 2vw}.hint{display:none}}
+  @media print{html,body{height:auto;overflow:visible;background:white;color:#101820}.deck{display:block;height:auto;padding:0;background:white}.slide,.slide.active{display:flex!important;width:100%;height:100vh;max-height:100vh;overflow:hidden;border:0;border-radius:0;box-shadow:none;background:#0a1726!important;color:white;break-after:page;page-break-after:always;-webkit-print-color-adjust:exact;print-color-adjust:exact}.controls{display:none}.foot{color:#a6b5c3}}
+</style>
+</head>
+<body>
+<main class="deck" aria-live="polite">
+  <section class="slide active">
+    <div class="topline"><span class="eyebrow">Microarquitecturas y Softcores · Proyecto final</span></div>
+    <h1>Del contador <span class="accent">UART</span> a un periférico <span class="green">AXI4-Lite</span></h1>
+    <p class="sub">Integración de un contador ascendente y descendente con el procesador ARM Cortex-A9 del Zynq-7000.</p>
+    <div style="margin-top:1.4rem"><span class="pill">Arty Z7-10</span><span class="pill">Vivado 2018.3</span><span class="pill">SDK · aplicación bare-metal</span><span class="pill">ILA para depuración</span></div>
+    <div class="foot"><span>Sebastian Pinto</span></div>
+  </section>
+
+  <section class="slide">
+    <div class="topline"><span class="eyebrow">01 · Punto de partida</span></div>
+    <h2>¿Qué había y qué queríamos cambiar?</h2>
+    <div class="grid two" style="margin-top:.5rem">
+      <article class="card"><div class="label">Diseño anterior</div><h3>Contador controlado por UART</h3><ul><li>Receptor y transmisor UART en VHDL.</li><li>Comandos ASCII para marcha, pausa, sentido y reinicio.</li><li>Contador de 8 bits con divisor de frecuencia.</li><li>Reloj de referencia del diseño original: 125 MHz.</li></ul></article>
+      <article class="card"><div class="label">Meta de esta etapa</div><h3>Control UART a través del procesador</h3><ul><li>La terminal envía comandos al UART del Zynq PS.</li><li>El ARM interpreta cada tecla y escribe registros AXI4-Lite.</li><li>La depuración observa señales internas con ILA.</li><li>La conexión a la placa es remota; no se depende de LEDs ni botones.</li></ul></article>
+    </div>
+    <div class="foot"><span>La lógica de conteo se conserva como función; cambia la interfaz de control.</span><span>02 / 10</span></div>
+  </section>
+
+  <section class="slide">
+    <div class="topline"><span class="eyebrow">02 · Cambio de arquitectura</span></div>
+    <h2>Del enlace serial a registros de memoria</h2>
+    <div class="flow">
+      <div class="block">Antes<small>PC / adaptador UART<br>comandos ASCII → receptor UART</small></div><div class="arrow">→</div>
+      <div class="block">Ahora<small>Terminal → UART PS<br>ARM interpreta → AXI4-Lite</small></div><div class="arrow">→</div>
+      <div class="block">Contador en PL<small>enable · dirección · periodo<br>valor actual · estado</small></div>
+    </div>
+    <div class="grid two">
+      <article class="card"><h3>Se reutiliza</h3><p>El comportamiento funcional del contador: 8 bits, conteo ascendente o descendente, habilitación y división de frecuencia.</p></article>
+      <article class="card"><h3>La ruta de control cambia</h3><p>La UART entrega comandos al procesador Zynq. El ARM ejecuta una aplicación C que los traduce en escrituras al esclavo AXI4-Lite del contador.</p></article>
+    </div>
+    <div class="foot"><span></span><span>03 / 10</span></div>
+  </section>
+
+  <section class="slide">
+    <div class="topline"><span class="eyebrow">03 · IP propio</span></div>
+    <h2>Un esclavo AXI4-Lite con contador integrado</h2>
+    <div class="split">
+      <div>
+        <p>El módulo <strong class="accent">counter_axi_lite</strong> agrupa el protocolo AXI y la lógica del contador en una IP reutilizable.</p>
+        <ul><li>Bus de datos AXI de 32 bits y direcciones por byte.</li><li>Canales de lectura y escritura AXI4-Lite.</li><li>Soporte de <code>WSTRB</code> para escrituras por byte.</li><li>Respuestas AXI <code>OKAY</code>.</li><li>Contador interno de 8 bits y divisor programable de 32 bits.</li></ul>
+      </div>
+      <div class="card"><div class="label">Archivos / identificación</div><p><strong>RTL:</strong> <code>axi_counter/rtl/counter_axi_lite.vhd</code></p><p><strong>IP:</strong> <code>counter_axi_lite</code>, versión 1.0</p><p><strong>ID de lectura:</strong><br><code>0x434E5401</code> (“CNT”, versión 1)</p><p class="note">El diseño se empaquetó desde el proyecto y se agregó al catálogo local de IP.</p></div>
+    </div>
+    <div class="foot"><span>El contador no avanza cuando el bit ENABLE está en cero.</span><span>04 / 10</span></div>
+  </section>
+
+  <section class="slide">
+    <div class="topline"><span class="eyebrow">04 · Interfaz de software</span></div>
+    <h2>Mapa de registros</h2>
+    <p class="sub" style="font-size:1rem;margin-bottom:.7rem">Base asignada en Address Editor: <code class="green">0x43C00000</code> · registros de 32 bits</p>
+    <table><thead><tr><th>Offset</th><th>Registro</th><th>Acceso</th><th>Significado</th></tr></thead><tbody>
+      <tr><td>0x00</td><td>CONTROL</td><td>R/W</td><td>bit 0: habilita; bit 1: 1 ascendente, 0 descendente; bit 2: pulso de reset.</td></tr>
+      <tr><td>0x04</td><td>COUNT</td><td>R/W</td><td>Cuenta actual en [7:0]. Una escritura carga el valor inicial.</td></tr>
+      <tr><td>0x08</td><td>PERIOD</td><td>R/W</td><td>Ciclos por incremento/decremento. No se acepta el valor cero.</td></tr>
+      <tr><td>0x0C</td><td>STATUS</td><td>R</td><td>bit 0: enable; bit 1: dirección; bit 2: pulso de tick.</td></tr>
+      <tr><td>0x10</td><td>ID</td><td>R</td><td>Constante 0x434E5401 para identificar el periférico.</td></tr>
+    </tbody></table>
+    <div class="foot"><span>En la aplicación actual, PERIOD se fija en 100 000 000 ciclos = 1 s a 100 MHz.</span><span>05 / 10</span></div>
+  </section>
+
+  <section class="slide">
+    <div class="topline"><span class="eyebrow">05 · Integración en Vivado</span></div>
+    <h2>Conexiones del Block Design</h2>
+    <div class="diagram">
+      <svg viewBox="0 0 1000 400" role="img" aria-label="Diagrama de conexiones: Zynq PS, interconexión AXI, contador personalizado e ILA">
+        <defs><marker id="ah" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0 0 L10 4 L0 8z" fill="#64d8ed"/></marker><marker id="ag" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0 0 L10 4 L0 8z" fill="#a9e66e"/></marker></defs>
+        <rect class="svgbox" x="20" y="105" width="220" height="175" rx="17"/><text class="svgtext" x="130" y="145" text-anchor="middle">ZYNQ7 PS</text><text class="svgsmall" x="130" y="176" text-anchor="middle">ARM Cortex-A9</text><text class="svgsmall" x="130" y="200" text-anchor="middle">UART0 · consola</text><text class="svgsmall" x="130" y="227" text-anchor="middle">M_AXI_GP0 · FCLK 100 MHz</text><text class="svgsmall" x="130" y="251" text-anchor="middle">DDR / FIXED_IO</text>
+        <rect class="svgbox" x="325" y="133" width="205" height="120" rx="17"/><text class="svgtext" x="427" y="174" text-anchor="middle">AXI Interconnect</text><text class="svgsmall" x="427" y="205" text-anchor="middle">PS master → IP slave</text><text class="svgsmall" x="427" y="230" text-anchor="middle">conversión / enrutamiento</text>
+        <rect class="svgbox" x="635" y="105" width="230" height="175" rx="17"/><text class="svgtext" x="750" y="145" text-anchor="middle">counter_axi_lite_0</text><text class="svgsmall" x="750" y="178" text-anchor="middle">s_axi · registros</text><text class="svgsmall" x="750" y="205" text-anchor="middle">contador de 8 bits</text><text class="svgsmall" x="750" y="231" text-anchor="middle">periodo de 32 bits</text><text class="svgsmall" x="750" y="256" text-anchor="middle">dirección AXI: 0x43C00000</text>
+        <rect class="svgbox" x="635" y="320" width="230" height="55" rx="13"/><text class="svgtext" x="750" y="354" text-anchor="middle">ILA · probes de observación</text>
+        <path class="svgaccent" marker-end="url(#ah)" d="M240 167 H325"/><path class="svgaccent" marker-end="url(#ah)" d="M530 193 H635"/><text class="svgsmall" x="282" y="154" text-anchor="middle">AXI GP0</text>
+        <path class="svgdata" d="M240 235 H285 V270 H585 V245 H635"/><text class="svgsmall" x="420" y="296" text-anchor="middle">FCLK_CLK0 también alimenta interconnect, IP e ILA</text>
+        <path class="svgreset" d="M240 256 H305 V344 H635"/><text class="svgsmall" x="450" y="365" text-anchor="middle">reset sincronizado de periféricos</text>
+        <path class="svgdata" marker-end="url(#ag)" d="M750 280 V320"/><text class="svgsmall" x="885" y="306">count, enable, up, tick</text>
+      </svg>
+    </div>
+    <p class="note" style="margin:.65rem 0 0">El PS aporta el maestro AXI y el reloj. La automatización añadió la interconexión y la lógica de reset; DDR y FIXED_IO se exportan hacia la placa.</p>
+    <div class="foot"><span>Block Design: system_bd · dispositivo: xc7z010clg400-1</span><span>06 / 10</span></div>
+  </section>
+
+  <section class="slide">
+    <div class="topline"><span class="eyebrow">06 · Aplicación ARM</span></div>
+    <h2>El software controla y consulta el hardware</h2>
+    <div class="split">
+      <div class="card"><div class="label">Secuencia del programa C</div><ol style="padding-left:1.3rem"><li>Configura periodo de 1 s y arranca ascendente.</li><li>Lee una tecla por la UART del PS sin bloquear el monitoreo.</li><li>Traduce el comando en una escritura AXI al registro CONTROL.</li><li>Cada 250 ms lee COUNT y STATUS.</li><li>Imprime estado y cuenta en la misma terminal.</li></ol></div>
+      <div><div class="flow" style="grid-template-columns:1fr auto 1fr;gap:8px"><div class="block">UART PS<small>U / D / S / P / R / ?</small></div><div class="arrow">→</div><div class="block">Aplicación C<small>interpreta el comando</small></div></div><div class="block">AXI4-Lite<small>CONTROL / PERIOD / COUNT / STATUS</small></div><p class="note" style="margin-top:1rem">La terminal sirve para enviar órdenes y recibir el reporte; minicom se configura a 115200 baudios.</p></div>
+    </div>
+    
+  </section>
+
+  <section class="slide">
+    <div class="topline"><span class="eyebrow">07 · Observabilidad sin periféricos físicos</span></div>
+    <h2>Qué se observa con el ILA</h2>
+    <div class="grid two" style="margin-top:.4rem">
+      <article class="card"><div class="label">Canales configurados</div><table><tbody><tr><td>probe0 [7:0]</td><td>debug_count · cuenta</td></tr><tr><td>probe1</td><td>debug_enable · habilitación</td></tr><tr><td>probe2</td><td>debug_up · sentido ascendente</td></tr><tr><td>probe3</td><td>debug_tick · pulso de actualización</td></tr><tr><td>clk</td><td>FCLK_CLK0 del PS</td></tr></tbody></table></article>
+      <article class="card"><div class="label">Prueba prevista</div><ul><li>Enviar U/D/S/P/R desde minicom y revisar la respuesta.</li><li>Verificar enable y sentido después de cada comando.</li><li>Observar tick y cambios de count en el ILA.</li><li>Comparar la captura con COUNT y STATUS impresos por el ARM.</li></ul><p class="note">El ILA está insertado en el bitstream; todavía no se ha confirmado una captura remota.</p></article>
+    </div>
+    <div class="foot"><span>Señales de depuración expuestas por la IP y conectadas a ila_0.</span><span>08 / 10</span></div>
+  </section>
+
+  <section class="slide">
+    <div class="topline"><span class="eyebrow">08 · Estado de validación</span></div>
+    <h2>Qué se logró y qué está pendiente</h2>
+    <div class="grid two">
+      <article class="card"><div class="label green">Completado</div><ul><li>IP empaquetada y agregada al catálogo.</li><li>Block Design conectado y dirección asignada.</li><li>Síntesis e implementación finalizaron sin errores ni critical warnings.</li><li>Bitstream generado y programado en la Arty Z7 remota.</li><li>Versión inicial de la aplicación C compilada.</li></ul></article>
+      <article class="card"><div class="label amber">Pendiente de prueba en hardware</div><ul><li>Recompilar la aplicación C con el intérprete de comandos UART.</li><li>SDK no encuentra el target APU para cargar el ELF.</li><li>JTAG muestra <code>DAP (APB AP transaction error)</code>.</li><li>El cliente SDK 2018.3 advierte que el <code>hw_server</code> remoto es 2025.2.</li><li>Falta validar comandos, salida serial y captura ILA en la placa.</li></ul></article>
+    </div>
+  
+  </section>
+
+  <section class="slide">
+    <div class="topline"><span class="eyebrow">09 · Cierre</span></div>
+    <h2>Resultado y siguientes pasos</h2>
+    <p class="quote">El contador pasó de recibir órdenes por UART a ofrecer una interfaz de registros AXI4-Lite controlable desde el procesador Zynq.</p>
+    <div class="grid three" style="margin-top:1.3rem">
+      <article class="card"><div class="big accent">1</div><h3>Resolver JTAG remoto</h3><p class="note">Coordinar con el laboratorio el acceso al ARM/DAP y las versiones del servidor.</p></article>
+      <article class="card"><div class="big green">2</div><h3>Compilar y ejecutar</h3><p class="note">Cargar la versión con UART interactiva y probar comandos desde minicom.</p></article>
+      <article class="card"><div class="big amber">3</div><h3>Capturar ILA</h3><p class="note">Verificar tick, dirección y cambios de count en el hardware.</p></article>
+    </div>
+  </section>
+</main>
+<nav class="controls" aria-label="Controles de presentación">
+  <button id="prev" aria-label="Diapositiva anterior">←</button><button id="next" aria-label="Diapositiva siguiente">→</button>
+  <span class="counter" id="counter">01 / 10</span><div class="bar"><span id="progress"></span></div><span class="hint">← → navegar · F pantalla completa · P imprimir / PDF</span>
+</nav>
+<script>
+(()=>{const slides=[...document.querySelectorAll('.slide')],count=document.getElementById('counter'),progress=document.getElementById('progress');let i=0;
+function show(n){i=Math.max(0,Math.min(slides.length-1,n));slides.forEach((s,k)=>s.classList.toggle('active',k===i));count.textContent=String(i+1).padStart(2,'0')+' / '+String(slides.length).padStart(2,'0');progress.style.width=((i+1)/slides.length*100)+'%';document.title=(i+1)+' · '+slides[i].querySelector('h1,h2').textContent.trim()}
+document.getElementById('prev').onclick=()=>show(i-1);document.getElementById('next').onclick=()=>show(i+1);document.addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();show(i+1)}else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();show(i-1)}else if(e.key.toLowerCase()==='f'){if(!document.fullscreenElement)document.documentElement.requestFullscreen?.();else document.exitFullscreen?.()}else if(e.key.toLowerCase()==='p'){window.print()}});show(0)})();
+</script>
+</body>
+</html>

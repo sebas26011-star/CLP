@@ -1,0 +1,80 @@
+#-----------------------------------------------------------
+# Vivado v2018.3 (64-bit)
+# SW Build 2405991 on Thu Dec  6 23:36:41 MST 2018
+# IP Build 2404404 on Fri Dec  7 01:43:56 MST 2018
+# Start of session at: Fri Dec 11 17:11:03 2026
+# Process ID: 6939
+# Current directory: /home/sebastian/Documentos/especializacion_embebidos/CLP/CLP
+# Command line: vivado
+# Log file: /home/sebastian/Documentos/especializacion_embebidos/CLP/CLP/vivado.log
+# Journal file: /home/sebastian/Documentos/especializacion_embebidos/CLP/CLP/vivado.jou
+#-----------------------------------------------------------
+start_gui
+open_project /home/sebastian/Documentos/especializacion_embebidos/CLP/CLP/axi_counter/vivado_counter_axi/contador_axi.xpr
+update_compile_order -fileset sources_1
+open_bd_design {/home/sebastian/Documentos/especializacion_embebidos/CLP/CLP/axi_counter/vivado_counter_axi/contador_axi.srcs/sources_1/bd/system_bd/system_bd.bd}
+launch_sdk -workspace /home/sebastian/Documentos/especializacion_embebidos/CLP/CLP/axi_counter/vivado_counter_axi/contador_axi.sdk -hwspec /home/sebastian/Documentos/especializacion_embebidos/CLP/CLP/axi_counter/vivado_counter_axi/contador_axi.sdk/system_bd_wrapper.hdf
+open_hw
+connect_hw_server -url lseserver.ddns.net:3121
+current_hw_target [get_hw_targets */xilinx_tcf/Digilent/003017A4C8ABA]
+set_property PARAM.FREQUENCY 15000000 [get_hw_targets */xilinx_tcf/Digilent/003017A4C8ABA]
+open_hw_target
+set_property PROGRAM.FILE {/home/sebastian/Documentos/especializacion_embebidos/CLP/CLP/axi_counter/vivado_counter_axi/contador_axi.runs/impl_1/system_bd_wrapper.bit} [get_hw_devices xc7z010_1]
+set_property PROBES.FILE {/home/sebastian/Documentos/especializacion_embebidos/CLP/CLP/axi_counter/vivado_counter_axi/contador_axi.runs/impl_1/system_bd_wrapper.ltx} [get_hw_devices xc7z010_1]
+set_property FULL_PROBES.FILE {/home/sebastian/Documentos/especializacion_embebidos/CLP/CLP/axi_counter/vivado_counter_axi/contador_axi.runs/impl_1/system_bd_wrapper.ltx} [get_hw_devices xc7z010_1]
+current_hw_device [get_hw_devices xc7z010_1]
+refresh_hw_device [lindex [get_hw_devices xc7z010_1] 0]
+set_property PROBES.FILE {/home/sebastian/Documentos/especializacion_embebidos/CLP/CLP/axi_counter/vivado_counter_axi/contador_axi.runs/impl_1/system_bd_wrapper.ltx} [get_hw_devices xc7z010_1]
+set_property FULL_PROBES.FILE {/home/sebastian/Documentos/especializacion_embebidos/CLP/CLP/axi_counter/vivado_counter_axi/contador_axi.runs/impl_1/system_bd_wrapper.ltx} [get_hw_devices xc7z010_1]
+set_property PROGRAM.FILE {/home/sebastian/Documentos/especializacion_embebidos/CLP/CLP/axi_counter/vivado_counter_axi/contador_axi.runs/impl_1/system_bd_wrapper.bit} [get_hw_devices xc7z010_1]
+program_hw_devices [get_hw_devices xc7z010_1]
+refresh_hw_device [lindex [get_hw_devices xc7z010_1] 0]
+refresh_hw_device [lindex [get_hw_devices xc7z010_1] 0]
+refresh_hw_device [lindex [get_hw_devices xc7z010_1] 0]
+refresh_hw_device [lindex [get_hw_devices xc7z010_1] 0]
+set_property PROBES.FILE {/home/sebastian/Documentos/especializacion_embebidos/CLP/CLP/axi_counter/vivado_counter_axi/contador_axi.runs/impl_1/system_bd_wrapper.ltx} [get_hw_devices xc7z010_1]
+set_property FULL_PROBES.FILE {/home/sebastian/Documentos/especializacion_embebidos/CLP/CLP/axi_counter/vivado_counter_axi/contador_axi.runs/impl_1/system_bd_wrapper.ltx} [get_hw_devices xc7z010_1]
+set_property PROGRAM.FILE {/home/sebastian/Documentos/especializacion_embebidos/CLP/CLP/axi_counter/vivado_counter_axi/contador_axi.runs/impl_1/system_bd_wrapper.bit} [get_hw_devices xc7z010_1]
+program_hw_devices [get_hw_devices xc7z010_1]
+refresh_hw_device [lindex [get_hw_devices xc7z010_1] 0]
+refresh_hw_device [lindex [get_hw_devices xc7z010_1] 0]
+refresh_hw_device [lindex [get_hw_devices xc7z010_1] 0]
+refresh_hw_device [lindex [get_hw_devices xc7z010_1] 0]
+disconnect_hw_server lseserver.ddns.net:3121
+connect_hw_server -url lseserver.ddns.net:3121
+current_hw_target [get_hw_targets */xilinx_tcf/Digilent/003017A4C8ABA]
+set_property PARAM.FREQUENCY 15000000 [get_hw_targets */xilinx_tcf/Digilent/003017A4C8ABA]
+open_hw_target
+set_property PROGRAM.FILE {/home/sebastian/Documentos/especializacion_embebidos/CLP/CLP/axi_counter/vivado_counter_axi/contador_axi.runs/impl_1/system_bd_wrapper.bit} [get_hw_devices xc7z010_1]
+set_property PROBES.FILE {/home/sebastian/Documentos/especializacion_embebidos/CLP/CLP/axi_counter/vivado_counter_axi/contador_axi.runs/impl_1/system_bd_wrapper.ltx} [get_hw_devices xc7z010_1]
+set_property FULL_PROBES.FILE {/home/sebastian/Documentos/especializacion_embebidos/CLP/CLP/axi_counter/vivado_counter_axi/contador_axi.runs/impl_1/system_bd_wrapper.ltx} [get_hw_devices xc7z010_1]
+current_hw_device [get_hw_devices xc7z010_1]
+refresh_hw_device [lindex [get_hw_devices xc7z010_1] 0]
+set_property PROBES.FILE {/home/sebastian/Documentos/especializacion_embebidos/CLP/CLP/axi_counter/vivado_counter_axi/contador_axi.runs/impl_1/system_bd_wrapper.ltx} [get_hw_devices xc7z010_1]
+set_property FULL_PROBES.FILE {/home/sebastian/Documentos/especializacion_embebidos/CLP/CLP/axi_counter/vivado_counter_axi/contador_axi.runs/impl_1/system_bd_wrapper.ltx} [get_hw_devices xc7z010_1]
+set_property PROGRAM.FILE {/home/sebastian/Documentos/especializacion_embebidos/CLP/CLP/axi_counter/vivado_counter_axi/contador_axi.runs/impl_1/system_bd_wrapper.bit} [get_hw_devices xc7z010_1]
+program_hw_devices [get_hw_devices xc7z010_1]
+refresh_hw_device [lindex [get_hw_devices xc7z010_1] 0]
+refresh_hw_device [lindex [get_hw_devices xc7z010_1] 0]
+launch_sdk -workspace /home/sebastian/Documentos/especializacion_embebidos/CLP/CLP/axi_counter/vivado_counter_axi/contador_axi.sdk -hwspec /home/sebastian/Documentos/especializacion_embebidos/CLP/CLP/axi_counter/vivado_counter_axi/contador_axi.sdk/system_bd_wrapper.hdf
+open_bd_design {/home/sebastian/Documentos/especializacion_embebidos/CLP/CLP/axi_counter/vivado_counter_axi/contador_axi.srcs/sources_1/bd/system_bd/system_bd.bd}
+launch_sdk -workspace /home/sebastian/Documentos/especializacion_embebidos/CLP/CLP/axi_counter/vivado_counter_axi/contador_axi.sdk -hwspec /home/sebastian/Documentos/especializacion_embebidos/CLP/CLP/axi_counter/vivado_counter_axi/contador_axi.sdk/system_bd_wrapper.hdf
+startgroup
+create_bd_cell -type ip -vlnv xilinx.com:ip:clk_wiz:6.0 clk_wiz_0
+endgroup
+disconnect_hw_server lseserver.ddns.net:3121
+connect_hw_server -url lseserver.ddns.net:3121
+current_hw_target [get_hw_targets */xilinx_tcf/Digilent/003017A4C8ABA]
+set_property PARAM.FREQUENCY 15000000 [get_hw_targets */xilinx_tcf/Digilent/003017A4C8ABA]
+open_hw_target
+set_property PROGRAM.FILE {/home/sebastian/Documentos/especializacion_embebidos/CLP/CLP/axi_counter/vivado_counter_axi/contador_axi.runs/impl_1/system_bd_wrapper.bit} [get_hw_devices xc7z010_1]
+set_property PROBES.FILE {/home/sebastian/Documentos/especializacion_embebidos/CLP/CLP/axi_counter/vivado_counter_axi/contador_axi.runs/impl_1/system_bd_wrapper.ltx} [get_hw_devices xc7z010_1]
+set_property FULL_PROBES.FILE {/home/sebastian/Documentos/especializacion_embebidos/CLP/CLP/axi_counter/vivado_counter_axi/contador_axi.runs/impl_1/system_bd_wrapper.ltx} [get_hw_devices xc7z010_1]
+current_hw_device [get_hw_devices xc7z010_1]
+refresh_hw_device [lindex [get_hw_devices xc7z010_1] 0]
+open_bd_design {/home/sebastian/Documentos/especializacion_embebidos/CLP/CLP/axi_counter/vivado_counter_axi/contador_axi.srcs/sources_1/bd/system_bd/system_bd.bd}
+launch_sdk -workspace /home/sebastian/Documentos/especializacion_embebidos/CLP/CLP/axi_counter/vivado_counter_axi/contador_axi.sdk -hwspec /home/sebastian/Documentos/especializacion_embebidos/CLP/CLP/axi_counter/vivado_counter_axi/contador_axi.sdk/system_bd_wrapper.hdf
+open_bd_design {/home/sebastian/Documentos/especializacion_embebidos/CLP/CLP/axi_counter/vivado_counter_axi/contador_axi.srcs/sources_1/bd/system_bd/system_bd.bd}
+open_bd_design {/home/sebastian/Documentos/especializacion_embebidos/CLP/CLP/axi_counter/vivado_counter_axi/contador_axi.srcs/sources_1/bd/system_bd/system_bd.bd}
+launch_sdk -workspace /home/sebastian/Documentos/especializacion_embebidos/CLP/CLP/axi_counter/vivado_counter_axi/contador_axi.sdk -hwspec /home/sebastian/Documentos/especializacion_embebidos/CLP/CLP/axi_counter/vivado_counter_axi/contador_axi.sdk/system_bd_wrapper.hdf
+open_run impl_1

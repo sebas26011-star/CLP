@@ -1,0 +1,23 @@
+#-----------------------------------------------------------
+# Vivado v2018.3 (64-bit)
+# SW Build 2405991 on Thu Dec  6 23:36:41 MST 2018
+# IP Build 2404404 on Fri Dec  7 01:43:56 MST 2018
+# Start of session at: Mon Dec  7 14:14:10 2026
+# Process ID: 13235
+# Current directory: /home/sebastian/Documentos/especializacion_embebidos/CLP/CLP
+# Command line: vivado -mode batch -source axi_counter/create_project.tcl
+# Log file: /home/sebastian/Documentos/especializacion_embebidos/CLP/CLP/vivado.log
+# Journal file: /home/sebastian/Documentos/especializacion_embebidos/CLP/CLP/vivado.jou
+#-----------------------------------------------------------
+source axi_counter/create_project.tcl
+# set origin_dir [file dirname [file normalize [info script]]]
+# set project_dir [file join $origin_dir vivado_counter_axi]
+# create_project contador_axi $project_dir -part xc7z010clg400-1 -force
+# set_property target_language VHDL [current_project]
+# set_property default_lib work [current_project]
+# add_files [file join $origin_dir rtl counter_axi_lite.vhd]
+# set_property top counter_axi_lite [current_fileset]
+# update_compile_order -fileset sources_1
+# save_project
+ERROR: [Common 17-163] Missing value for option 'name', please type 'save_project_as -help' for usage info.
+INFO: [Common 17-206] Exiting Vivado at Mon Dec  7 14:14:16 2026...
