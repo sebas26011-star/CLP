@@ -15,7 +15,7 @@ entity uart_rx is
   );
 end entity;
 
-architecture rtl of uart_rx is
+architecture uart_rx_arq of uart_rx is
   constant BIT_TICKS      : positive := CLK_FREQ_HZ / BAUD_RATE;
   constant HALF_BIT_TICKS : positive := BIT_TICKS / 2;
 

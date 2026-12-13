@@ -24,7 +24,7 @@ entity counter_uart_top_VIO_UART is
   );
 end entity counter_uart_top_VIO_UART;
 
-architecture rtl of counter_uart_top_VIO_UART is
+architecture counter_uart_top_VIO_UART_arq of counter_uart_top_VIO_UART is
   component counter_uart_VIO
     port (
       clk        : in  std_logic;
@@ -186,4 +186,4 @@ begin
       out_count        => vio_count_s,
       out_count_ticks  => vio_count_ticks_s
     );
-end architecture rtl;
+end architecture;

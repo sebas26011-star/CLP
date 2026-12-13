@@ -1,4 +1,4 @@
-set_property SRC_FILE_INFO {cfile:{/home/sebastian/Documentos/especializacion embebidos/CLP/CLP/constraints/arty_z7_10.xdc} rfile:../../../../constraints/arty_z7_10.xdc id:1} [current_design]
+set_property SRC_FILE_INFO {cfile:/home/lilo/Documents/UBA/Materias/B4/CLP/CLP/constraints/arty_z7_10.xdc rfile:../../../../constraints/arty_z7_10.xdc id:1} [current_design]
 set_property src_info {type:XDC file:1 line:3 export:INPUT save:INPUT read:READ} [current_design]
 set_property -dict { PACKAGE_PIN H16 IOSTANDARD LVCMOS33 } [get_ports { clk }]
 set_property src_info {type:XDC file:1 line:6 export:INPUT save:INPUT read:READ} [current_design]
