@@ -202,3 +202,13 @@ make pre-build main-build
 a9-linaro-pre-build-step
  
 make: No se hace nada para 'main-build'.
+16:36:20 **** Incremental Build of configuration Debug for project counter_axi_app ****
+make pre-build main-build 
+a9-linaro-pre-build-step
+ 
+make: No se hace nada para 'main-build'.
+16:39:25 **** Incremental Build of configuration Debug for project counter_axi_app ****
+make pre-build main-build 
+a9-linaro-pre-build-step
+ 
+make: No se hace nada para 'main-build'.
